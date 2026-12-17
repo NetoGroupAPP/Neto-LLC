@@ -7,208 +7,254 @@ import {
   useRef,
   useState,
   type ReactNode,
+  type ComponentRef,
 } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { Line } from "@react-three/drei";
 import {
-  Canvas,
-  useFrame,
-  useThree,
-  type ThreeEvent,
-} from "@react-three/fiber";
-import { Line, useTexture } from "@react-three/drei";
-import { AdditiveBlending, Color, Mesh, SRGBColorSpace, Vector3 } from "three";
+  AdditiveBlending,
+  Color,
+  Group,
+  MathUtils,
+  ShaderMaterial,
+  Vector3,
+} from "three";
 import type { VentureId } from "@/data/ventures";
-const ids: VentureId[] = ["technology", "digital", "platform"];
-const positions: [number, number, number][] = [
-  [-3.1, 0.6, 0.55],
-  [2.8, -1.3, 1.1],
-  [3.3, 1.35, -0.5],
-];
-const colors = ["#91b5d6", "#c4a6be", "#9bbfb0"];
-const vertex = `varying vec3 vNormal; varying vec3 vView; void main(){vec4 p=modelViewMatrix*vec4(position,1.);vView=normalize(-p.xyz);vNormal=normalize(normalMatrix*normal);gl_Position=projectionMatrix*p;}`;
-const atmosphere = `uniform vec3 uColor;varying vec3 vNormal;varying vec3 vView;void main(){float rim=pow(1.-max(dot(normalize(vNormal),normalize(vView)),0.),4.);float lit=max(dot(normalize(vNormal),normalize(vec3(-1.,1.,.7))),0.);gl_FragColor=vec4(uColor,rim*(.08+lit*.38));}`;
-function Planet({
-  name,
-  position,
-  radius,
-  color,
-  onSelect,
-  paused,
-}: {
-  name: string;
-  position: [number, number, number];
-  radius: number;
-  color: string;
-  onSelect?: () => void;
-  paused: boolean;
-}) {
-  const mesh = useRef<Mesh>(null);
-  const [map, bump] = useTexture(
-    [
-      `/images/universe/${name}-color.webp`,
-      `/images/universe/${name}-height.webp`,
-    ],
-    (textures) => {
-      if (Array.isArray(textures)) {
-        textures[0].colorSpace = SRGBColorSpace;
-        textures[0].needsUpdate = true;
-      }
-    },
+import { fragment, vertex } from "./materials";
+import {
+  JourneyCamera,
+  fieldOfView,
+  orbitPoint,
+  paths,
+  type Path,
+} from "./journey";
+
+function Orbit({ path, flight }: { path: Path; flight: JourneyCamera }) {
+  const line = useRef<ComponentRef<typeof Line>>(null);
+  useFrame(() => {
+    if (line.current) {
+      const lights = flight.lights;
+      const approach = lights.x + lights.y + lights.z;
+      line.current.material.opacity =
+        (path.id === "platform" ? 0.42 : 0.53) * (1 - 0.64 * approach);
+    }
+  });
+  const points = useMemo(
+    () =>
+      Array.from({ length: 241 }, (_, i) =>
+        orbitPoint(path, (i * Math.PI) / 120),
+      ),
+    [path],
   );
+  const colors = useMemo(
+    () =>
+      points.map(({ x, z }, i): [number, number, number, number] => {
+        // Let the orbit recede behind the copy and brighten on the near side.
+        const fade =
+          path.id === "digital" ? MathUtils.smoothstep(x, -2.1, -1.05) : 1;
+        const distance = 1 - Math.cos((i * Math.PI) / 120 - path.phase);
+        const clearance = MathUtils.smoothstep(distance, 0.036, 0.09);
+        return [0.62, 0.7, 0.84, fade * clearance * (0.76 + 0.105 * z)];
+      }),
+    [points, path],
+  );
+  return (
+    <Line
+      ref={line}
+      points={points}
+      vertexColors={colors}
+      transparent
+      depthWrite={false}
+      opacity={path.id === "platform" ? 0.42 : 0.53}
+      lineWidth={1}
+    />
+  );
+}
+
+function Halo({
+  color,
+  radius,
+  flight,
+  index,
+}: {
+  color: string;
+  radius: number;
+  flight: JourneyCamera;
+  index: number;
+}) {
+  const plane = useRef<ShaderMaterial>(null);
+  useFrame(() => {
+    if (plane.current)
+      plane.current.uniforms.gain.value = intensity(flight.lights, index);
+  });
   const uniforms = useMemo(
-    () => ({ uColor: { value: new Color(color) } }),
+    () => ({
+      gain: { value: 1 },
+      tint: { value: new Color(color).convertLinearToSRGB() },
+    }),
     [color],
   );
-  useFrame((_, delta) => {
-    if (mesh.current && !paused)
-      mesh.current.rotation.y += Math.min(delta, 0.05) * 0.016;
-  });
-  const over = (e: ThreeEvent<PointerEvent>) => {
-    if (onSelect) {
-      e.stopPropagation();
-      document.body.style.cursor = "pointer";
-    }
-  };
   return (
-    <group
-      position={position}
-      onPointerOver={over}
-      onPointerOut={() => {
-        document.body.style.cursor = "";
-      }}
-      onClick={(e) => {
-        e.stopPropagation();
-        onSelect?.();
-      }}
-    >
-      <mesh ref={mesh} rotation={[0.18, -0.7, 0.12]}>
-        <sphereGeometry args={[radius, 80, 56]} />
-        <meshStandardMaterial
-          map={map}
-          bumpMap={bump}
-          bumpScale={name === "digital" ? 0.018 : 0.075}
-          roughness={name === "platform" ? 0.48 : 0.92}
-          metalness={name === "technology" ? 0.18 : 0.02}
-        />
-      </mesh>
-      <mesh scale={1.018}>
-        <sphereGeometry args={[radius, 48, 32]} />
+    <mesh position-z={-0.01} raycast={() => null}>
+      <planeGeometry args={[radius * 3.6, radius * 3.6]} />
+      <shaderMaterial
+        ref={plane}
+        transparent
+        depthWrite={false}
+        blending={AdditiveBlending}
+        uniforms={uniforms}
+        vertexShader={`varying vec2 xy;
+        void main(){xy=(uv-.5)*3.6; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`}
+        fragmentShader={`varying vec2 xy; uniform vec3 tint; uniform float gain;
+        void main(){
+          float d = max(length(xy)-1.,0.);
+          float intensity = .27+.73*max(0.,dot(xy,vec2(-.62,.78)));
+          float glow = .22*exp(-d*24.)+.14*exp(-d*5.);
+          gl_FragColor=vec4(tint,glow*intensity*gain);
+        }`}
+      />
+    </mesh>
+  );
+}
+
+function intensity(lights: Vector3, index: number) {
+  const level = index < 0 ? 0 : lights.getComponent(index);
+  return 1 - 0.87 * (lights.x + lights.y + lights.z - level) + 0.55 * level;
+}
+
+function Planet({
+  flight,
+  path,
+  onSelect,
+  ecosystem,
+}: {
+  flight: JourneyCamera;
+  path?: Path;
+  onSelect?: (id: VentureId) => void;
+  ecosystem: boolean;
+}) {
+  const group = useRef<Group>(null);
+  const name = path?.id ?? "core";
+  const radius = path?.radius ?? 1.89;
+  const index = path ? paths.indexOf(path) : -1;
+  const material = useRef<ShaderMaterial>(null);
+  const uniforms = useMemo(
+    () => ({
+      time: { value: 0 },
+      gain: { value: 1 },
+      focus: { value: 0 },
+      accent: {
+        value: new Color(path?.color ?? "#ffffff").convertLinearToSRGB(),
+      },
+    }),
+    [path],
+  );
+  const position = useMemo(
+    () => (path ? orbitPoint(path, path.phase) : new Vector3()),
+    [path],
+  );
+  useFrame((_, delta) => {
+    if (!group.current || !material.current) return;
+    const shader = material.current.uniforms;
+    shader.gain.value = Math.min(1, intensity(flight.lights, index));
+    shader.focus.value = path ? flight.lights.getComponent(index) : 0;
+    const clock = shader.time;
+    clock.value += Math.min(delta, 0.05);
+    const t = clock.value;
+    if (path && !ecosystem) {
+      const angle = path.phase + 0.095 * Math.sin(t * 0.15);
+      orbitPoint(path, angle, group.current.position);
+    }
+    group.current.rotation.y = 0.065 * Math.sin(0.14 * t);
+  });
+  return (
+    <group ref={group} position={position}>
+      <Halo
+        index={index}
+        flight={flight}
+        color={path?.color ?? "#c9dcff"}
+        radius={radius}
+      />
+      <mesh
+        onPointerOver={(e) => {
+          if (!path || !onSelect) return;
+          e.stopPropagation();
+          document.body.style.cursor = "pointer";
+        }}
+        onPointerOut={() => {
+          document.body.style.cursor = "";
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (path) onSelect?.(path.id);
+        }}
+      >
+        <sphereGeometry args={[radius, 112, 80]} />
         <shaderMaterial
-          transparent
-          depthWrite={false}
-          blending={AdditiveBlending}
+          ref={material}
           vertexShader={vertex}
-          fragmentShader={atmosphere}
+          fragmentShader={fragment(name)}
           uniforms={uniforms}
         />
       </mesh>
-      {name === "digital" && (
-        <mesh rotation={[1.15, 0.25, 0.12]}>
-          <ringGeometry args={[radius * 1.36, radius * 1.85, 128]} />
-          <meshStandardMaterial
-            color="#8c828b"
-            transparent
-            opacity={0.24}
-            side={2}
-            roughness={1}
-          />
-        </mesh>
-      )}
     </group>
   );
 }
-function Orbit({ index }: { index: number }) {
-  const points = useMemo(
-    () =>
-      Array.from({ length: 161 }, (_, i) => {
-        const a = (i / 160) * Math.PI * 2;
-        return new Vector3(
-          Math.cos(a) * (3.65 + index * 0.12),
-          Math.sin(a) * 1.65,
-          0,
-        );
-      }),
-    [index],
-  );
-  return (
-    <group rotation={[0.32 + index * 0.12, 0.12, (index - 1) * 0.35]}>
-      <Line
-        points={points}
-        color="#aaa9a5"
-        transparent
-        opacity={0.16}
-        lineWidth={0.65}
-      />
-    </group>
-  );
-}
+
 function Worlds({
   selected,
   onSelect,
   ecosystem,
-  progress,
-  paused,
   onReady,
 }: {
   selected?: VentureId;
   onSelect?: (id: VentureId) => void;
   ecosystem: boolean;
-  progress: number;
-  paused: boolean;
   onReady: () => void;
 }) {
-  const { camera } = useThree();
-  const look = useRef(new Vector3());
+  const system = useRef<Group>(null);
   const ready = useRef(false);
-  const destination = useRef(new Vector3());
-  const focus = useRef(new Vector3());
-  useFrame((_, delta) => {
-    const i = selected ? ids.indexOf(selected) : -1;
-    const amount = ecosystem && i >= 0 ? progress : 0;
-    focus.current
-      .set(...(i >= 0 ? positions[i] : ([0, 0, 0] as [number, number, number])))
-      .multiplyScalar(amount);
-    destination.current.copy(focus.current);
-    destination.current.z += 9 - 6.1 * amount;
-    const t = paused ? 1 : 1 - Math.exp(-Math.min(delta, 0.05) * 3);
-    camera.position.lerp(destination.current, t);
-    look.current.lerp(focus.current, t);
-    camera.lookAt(look.current);
+  const flight = useMemo(() => new JourneyCamera(), []);
+
+  useFrame(({ pointer, camera, size }, delta) => {
+    // The hero and its poster share an 8.5 × 6.6 view box.
+    const zoom = Math.min(size.width / 8.5, size.height / 6.6);
+    if (!ecosystem && camera.zoom !== zoom) {
+      camera.zoom = zoom;
+      camera.updateProjectionMatrix();
+    }
+    const t = 1 - Math.exp(-Math.min(delta, 0.05) * 3);
+    if (ecosystem) {
+      flight.update(selected, size.width / size.height, Math.min(delta, 0.12));
+      camera.position.copy(flight.position);
+      camera.quaternion.copy(flight.rotation);
+    } else if (system.current) {
+      system.current.rotation.y +=
+        (pointer.x * 0.055 - system.current.rotation.y) * t;
+      system.current.rotation.x +=
+        (-pointer.y * 0.05 - system.current.rotation.x) * t;
+    }
     if (!ready.current) {
       ready.current = true;
       requestAnimationFrame(onReady);
     }
-  });
+  }, -1);
   return (
-    <>
-      <ambientLight intensity={0.09} />
-      <directionalLight position={[-4, 6, 5]} intensity={3.3} color="#f5eee3" />
-      <directionalLight
-        position={[4, -1, -3]}
-        intensity={2}
-        color={selected ? colors[ids.indexOf(selected)] : "#738493"}
-      />
-      <Planet
-        name="core"
-        position={[0, 0, 0]}
-        radius={1.3}
-        color="#c1c5cc"
-        paused={paused}
-      />
-      {[0, 1, 2].map((i) => (
-        <Orbit key={i} index={i} />
+    <group ref={system} position-x={ecosystem ? 0 : 0.2}>
+      <Planet flight={flight} ecosystem={ecosystem} />
+      {paths.map((path) => (
+        <Orbit flight={flight} path={path} key={path.id} />
       ))}
-      {ids.map((id, i) => (
+      {paths.map((path) => (
         <Planet
-          key={id}
-          name={id}
-          position={positions[i]}
-          radius={[0.66, 0.6, 0.57][i]}
-          color={colors[i]}
-          paused={paused}
-          onSelect={() => onSelect?.(id)}
+          flight={flight}
+          path={path}
+          key={path.id}
+          onSelect={onSelect}
+          ecosystem={ecosystem}
         />
       ))}
-    </>
+    </group>
   );
 }
 class SceneBoundary extends Component<
@@ -230,16 +276,12 @@ export default function UniverseScene({
   selected,
   onSelect,
   ecosystem = false,
-  progress = 1,
-  reduced = false,
   onReady,
   onFailure,
 }: {
   selected?: VentureId;
   onSelect?: (id: VentureId) => void;
   ecosystem?: boolean;
-  progress?: number;
-  reduced?: boolean;
   onReady: () => void;
   onFailure: () => void;
 }) {
@@ -249,7 +291,7 @@ export default function UniverseScene({
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([e]) => setVisible(e.isIntersecting),
-      { rootMargin: "80px" },
+      { threshold: 0 },
     );
     if (root.current) observer.observe(root.current);
     const visibility = () => setPageVisible(!document.hidden);
@@ -264,9 +306,10 @@ export default function UniverseScene({
     <div className="webgl-layer" ref={root} aria-hidden="true">
       <SceneBoundary onFailure={onFailure}>
         <Canvas
-          camera={{ position: [0, 0, 9], fov: 38 }}
+          orthographic={!ecosystem}
+          camera={{ position: [0, 0, 9], fov: fieldOfView }}
           dpr={[1, 1.5]}
-          frameloop={visible && pageVisible && !reduced ? "always" : "demand"}
+          frameloop={visible && pageVisible ? "always" : "demand"}
           gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
           onCreated={({ gl }) => {
             gl.setClearColor("#090909", 0);
@@ -281,8 +324,6 @@ export default function UniverseScene({
               selected={selected}
               onSelect={onSelect}
               ecosystem={ecosystem}
-              progress={progress}
-              paused={reduced}
               onReady={onReady}
             />
           </Suspense>

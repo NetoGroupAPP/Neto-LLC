@@ -2,40 +2,42 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
 import type { VentureId } from "@/data/ventures";
-import overview from "../../../public/images/universe/universe-cinematic.webp";
+import hero from "../../../public/images/universe/universe-cinematic.webp";
+import overview from "../../../public/images/universe/overview-cinematic.webp";
 import technology from "../../../public/images/universe/technology-cinematic.webp";
 import digital from "../../../public/images/universe/digital-cinematic.webp";
 import platform from "../../../public/images/universe/platform-cinematic.webp";
-const posters = { technology, digital, platform };
+export const posters = { technology, digital, platform };
+const descriptions = {
+  technology: "Electric-blue circuits etched into dark titanium",
+  digital: "Liquid metal with flowing violet and magenta reflections",
+  platform: "Connected points of light in emerald glass",
+};
 const Scene = dynamic(() => import("./UniverseScene"), { ssr: false });
 export function Universe({
   ecosystem = false,
   selected,
   onSelect,
-  progress = 1,
 }: {
   ecosystem?: boolean;
-  progress?: number;
   selected?: VentureId;
   onSelect?: (id: VentureId) => void;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [ready, setReady] = useState(false);
-  const reduced = useReducedMotion();
   useEffect(() => {
-    if (
-      window.matchMedia("(max-width: 700px)").matches ||
-      reduced ||
-      new URLSearchParams(window.location.search).get("visual") === "static"
-    )
+    if (new URLSearchParams(window.location.search).get("visual") === "static")
       return;
     let timer: ReturnType<typeof setTimeout>;
+    // Use the poster alone on small screens and when motion is disabled.
+    const desktop = window.matchMedia(
+      "(min-width: 701px) and (prefers-reduced-motion: no-preference)",
+    );
     const observer = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
+        if (desktop.matches && e.isIntersecting) {
           timer = setTimeout(
             () => {
               try {
@@ -54,41 +56,60 @@ export function Universe({
       },
       { rootMargin: "200px" },
     );
-    if (root.current) observer.observe(root.current);
+    const update = () => {
+      if (desktop.matches && root.current) {
+        observer.observe(root.current);
+      } else {
+        clearTimeout(timer);
+        observer.disconnect();
+        setEnabled(false);
+        setReady(false);
+      }
+    };
+    if (desktop.matches && root.current) observer.observe(root.current);
+    desktop.addEventListener("change", update);
     return () => {
+      desktop.removeEventListener("change", update);
       clearTimeout(timer);
       observer.disconnect();
     };
-  }, [reduced, ecosystem]);
+  }, [ecosystem]);
   const poster = ecosystem && selected ? posters[selected] : overview;
+  const alt = selected
+    ? descriptions[selected]
+    : "Three blue, violet and emerald worlds orbit a dark core with illuminated silver rings";
   return (
     <div
       ref={root}
       className={`universe-art ${ecosystem ? "ecosystem-art" : ""} ${ready ? "scene-ready" : ""}`}
     >
-      <Image
-        className="universe-fallback"
-        src={poster}
-        alt={
-          ecosystem && selected
-            ? `A detailed, naturally lit ${selected} world`
-            : "A rocky central world and three distinct planets connected by fine orbital paths"
-        }
-        sizes={
-          ecosystem
-            ? "(max-width: 600px) 100vw, 50vw"
-            : "(max-width: 800px) 100vw, 80vw"
-        }
-        loading={ecosystem ? "lazy" : "eager"}
-        fetchPriority={!ecosystem ? "high" : "auto"}
-      />
+      {ecosystem ? (
+        <div className="world-posters" role="img" aria-label={alt}>
+          {[overview, technology, digital, platform].map((image) => (
+            <Image
+              key={image.src}
+              className={image === poster ? "universe-fallback" : undefined}
+              src={image}
+              alt=""
+              sizes="(max-width: 740px) 100vw, (max-width: 1550px) 55vw, 860px"
+            />
+          ))}
+        </div>
+      ) : (
+        <Image
+          className="universe-fallback"
+          src={hero}
+          alt={alt}
+          sizes="(max-width: 800px) 100vw, min(57vw, 880px)"
+          loading="eager"
+          fetchPriority="high"
+        />
+      )}
       {enabled && (
         <Scene
           selected={selected}
           onSelect={onSelect}
           ecosystem={ecosystem}
-          progress={progress}
-          reduced={!!reduced}
           onReady={() => setReady(true)}
           onFailure={() => {
             setReady(false);

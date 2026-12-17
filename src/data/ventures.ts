@@ -17,7 +17,7 @@ export const ventures = [
     ],
     url: "https://netotech.net/",
     cta: "Explore Neto Tech",
-    material: "Rock & ice · Neto Tech",
+    world: "Engineering World",
   },
   {
     id: "digital",
@@ -37,7 +37,7 @@ export const ventures = [
     ],
     url: "https://netodigital.co/",
     cta: "Explore Neto Digital",
-    material: "Banded atmosphere · Neto Digital",
+    world: "Creative World",
   },
   {
     id: "platform",
@@ -57,7 +57,7 @@ export const ventures = [
     ],
     url: "https://netogroup.ai/",
     cta: "Explore the Platform",
-    material: "Ocean & land · Neto Group",
+    world: "Connected World",
   },
 ] as const;
 export type VentureId = (typeof ventures)[number]["id"];

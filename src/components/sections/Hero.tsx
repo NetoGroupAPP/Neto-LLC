@@ -5,11 +5,6 @@ import { ventures, type VentureId } from "@/data/ventures";
 export function Hero() {
   function select(id: VentureId) {
     window.dispatchEvent(new CustomEvent("neto:select", { detail: id }));
-    document.getElementById("ecosystem")?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
   }
   return (
     <section id="home" className="hero">
