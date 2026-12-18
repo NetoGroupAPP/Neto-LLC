@@ -1,0 +1,30 @@
+http://netollc.com/
+HTTP/1.1 301 Moved Permanently
+Content-Type: text/html
+Location: https://netollc.com/
+https://netollc.com/
+HTTP/2 200
+content-type: text/html; charset=utf-8
+strict-transport-security: max-age=86400
+content-security-policy: default-src 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'self'; base-uri 'self'
+https://www.netollc.com/work/neto-tech
+HTTP/2 308
+location: https://netollc.com/work/neto-tech
+https://netollc.com/sitemap.xml
+HTTP/2 200
+content-type: application/xml
+strict-transport-security: max-age=86400
+content-security-policy: default-src 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'self'; base-uri 'self'
+https://netollc.com/robots.txt
+HTTP/2 200
+content-type: text/plain
+strict-transport-security: max-age=86400
+content-security-policy: default-src 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'self'; base-uri 'self'
+https://netollc.com/opengraph-image
+HTTP/2 200
+content-type: image/png
+strict-transport-security: max-age=86400
+content-security-policy: default-src 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'self'; base-uri 'self'
+https://netodigital.co/
+HTTP/2 200
+content-type: text/html; charset=utf-8

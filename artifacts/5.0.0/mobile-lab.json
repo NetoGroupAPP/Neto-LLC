@@ -1,0 +1,68 @@
+[
+  {
+    "lcp": [
+      1316,
+      "section about-section"
+    ],
+    "eventDurations": [
+      24,
+      24,
+      40,
+      16,
+      16,
+      32,
+      16,
+      16,
+      40,
+      40,
+      40,
+      40
+    ],
+    "world": "overview",
+    "canvases": 0
+  },
+  {
+    "lcp": [
+      1312,
+      "section about-section"
+    ],
+    "eventDurations": [
+      16,
+      16,
+      32,
+      16,
+      16,
+      32,
+      16,
+      16,
+      40,
+      40,
+      40,
+      40
+    ],
+    "world": "overview",
+    "canvases": 0
+  },
+  {
+    "lcp": [
+      1256,
+      "section about-section"
+    ],
+    "eventDurations": [
+      16,
+      16,
+      32,
+      16,
+      16,
+      32,
+      16,
+      16,
+      48,
+      40,
+      40,
+      40
+    ],
+    "world": "overview",
+    "canvases": 0
+  }
+]

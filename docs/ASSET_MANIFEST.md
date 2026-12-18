@@ -1,10 +1,10 @@
-# The Intelligent Universe · Asset manifest · 4.2.0
+# The Intelligent Universe · Asset manifest · 5.0.0
 
 All image paths are relative to `public/images/`. Dimensions are in pixels. File sizes measure the local masters in bytes. Next Image generates responsive versions on demand. Browser transfer measurements are in the [visual review](../artifacts/4.1.4/RESULTS.md).
 
 ## Release inventory
 
-[Machine-readable file inventory](../artifacts/4.2.0/assets.json) covers all 37 public assets and their dimensions, formats and byte sizes. No artwork was replaced in 4.2.0. The hero and ecosystem sizes now reflect the contained artwork on mobile. The three venture thumbnails have lower request priority. The retired Digital preview stays available for historical comparison. The source masters remain intact.
+[Machine-readable file inventory](../artifacts/5.0.0/assets.json) covers 36 public assets, including dimensions, formats, file sizes and SHA-256 hashes. They total 3,325,787 bytes. The [retired Digital preview](previews/neto-digital-archive.webp) is archived outside the web root. It was a 1200 × 833 site capture of 33,338 bytes with undated results. The current services preview remains in the portfolio. The [previous inventory](../artifacts/4.2.0/assets.json) records the original path.
 
 ## Audit and provenance
 
@@ -47,7 +47,6 @@ The previous social image still showed the astronomical treatment. The six flat 
 | [products/gallery/profile.webp](../public/images/products/gallery/profile.webp) | 1600 × 1400 | 134,366 | Official | Products gallery · expanded profile view |
 | [products/google-play.png](../public/images/products/google-play.png) | 646 × 250 | 4,904 | Official | Google Play download badge on Home and Products |
 | [projects/neto-digital-services.webp](../public/images/projects/neto-digital-services.webp) | 1320 × 830 | 59,098 | Site capture | Homepage, work index and Neto Digital profile |
-| [projects/neto-digital.webp](../public/images/projects/neto-digital.webp) | 1200 × 833 | 33,338 | Site capture | Historical preview, retired from the portfolio to exclude undated results |
 | [projects/neto-tech.webp](../public/images/projects/neto-tech.webp) | 1200 × 833 | 31,346 | Site capture | Homepage, work index and Neto Tech profile |
 | [universe/digital-cinematic.webp](../public/images/universe/digital-cinematic.webp) | 1020 × 765 | 150,718 | Scene | Neto Digital still and selector thumbnail |
 | [universe/neto-universe.webp](../public/images/universe/neto-universe.webp) | 1600 × 900 | 68,908 | Scene | Complete wide composition in the Ecosystem page header |

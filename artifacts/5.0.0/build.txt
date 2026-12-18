@@ -1,0 +1,44 @@
+
+> neto-universe@5.0.0 build
+> next build
+
+▲ Next.js 16.5.0 (Turbopack)
+✓ Running next.config.ts took 75ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 617ms
+  Running TypeScript ...
+  Finished TypeScript in 2.4s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/18) ...
+  Generating static pages using 7 workers (4/18)
+  Generating static pages using 7 workers (8/18)
+  Generating static pages using 7 workers (13/18)
+✓ Generating static pages using 7 workers (18/18) in 353ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /api/contact
+├ ƒ /contact
+├ ○ /ecosystem
+├ ○ /icon.svg
+├ ○ /legal
+├ ○ /opengraph-image
+├ ○ /privacy
+├ ○ /products
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /work
+└   /work/[slug]
+  ├ ● /work/neto-group-app
+  ├ ● /work/neto-tech
+  └ ● /work/neto-digital
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,0 +1,85 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "status": "200",
+      "canonical": true,
+      "h1": 1,
+      "social": true
+    },
+    {
+      "path": "/about",
+      "status": "200",
+      "canonical": true,
+      "h1": 1,
+      "social": true
+    },
+    {
+      "path": "/ecosystem",
+      "status": "200",
+      "canonical": true,
+      "h1": 1,
+      "social": true
+    },
+    {
+      "path": "/products",
+      "status": "200",
+      "canonical": true,
+      "h1": 1,
+      "social": true
+    },
+    {
+      "path": "/work",
+      "status": "200",
+      "canonical": true,
+      "h1": 1,
+      "social": true
+    },
+    {
+      "path": "/work/neto-group-app",
+      "status": "200",
+      "canonical": true,
+      "h1": 1,
+      "social": true
+    },
+    {
+      "path": "/work/neto-tech",
+      "status": "200",
+      "canonical": true,
+      "h1": 1,
+      "social": true
+    },
+    {
+      "path": "/work/neto-digital",
+      "status": "200",
+      "canonical": true,
+      "h1": 1,
+      "social": true
+    },
+    {
+      "path": "/contact",
+      "status": "200",
+      "canonical": true,
+      "h1": 1,
+      "social": true
+    },
+    {
+      "path": "/privacy",
+      "status": "200",
+      "canonical": true,
+      "h1": 1,
+      "social": true
+    },
+    {
+      "path": "/legal",
+      "status": "200",
+      "canonical": true,
+      "h1": 1,
+      "social": true
+    }
+  ],
+  "sitemapMatches": true,
+  "robots": "User-Agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://netollc.com/sitemap.xml\n",
+  "playStoreLinkOnProductHome": true,
+  "appStoreLinkOnProductHome": false
+}

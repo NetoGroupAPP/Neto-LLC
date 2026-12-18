@@ -708,13 +708,6 @@ p {
   margin-top: 30px;
   font-size: 15px;
 }
-.contact-orbit {
-  display: none;
-}
-.contact-note {
-  margin-top: 60px;
-  font-size: 9px;
-}
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1126,8 +1119,13 @@ p {
   .footer-top {
     grid-template-columns: 1.5fr 1fr 1fr;
   }
+  .footer-top {
+    position: relative;
+  }
   .back-top {
-    display: none;
+    position: absolute;
+    right: 0;
+    bottom: 32px;
   }
   .detail-page {
     padding-top: 140px;
@@ -1322,9 +1320,6 @@ p {
   .contact-copy > p:not(.eyebrow) {
     font-size: 14px;
   }
-  .contact-note {
-    display: none;
-  }
   .form-row {
     grid-template-columns: 1fr 1fr;
     gap: 18px;
@@ -1344,6 +1339,10 @@ p {
   }
   .footer-intro {
     grid-column: 1/-1;
+  }
+  .back-top {
+    top: 55px;
+    bottom: auto;
   }
   .footer-intro p {
     max-width: 260px;
@@ -1574,9 +1573,6 @@ p {
 .contact-guide svg {
   flex-shrink: 0;
 }
-.contact-guide + .contact-note {
-  display: none;
-}
 @media (max-width: 380px) {
   .contact-guide a {
     font-size: 13px;
@@ -1584,5 +1580,24 @@ p {
   }
   .contact-guide span {
     font-size: 11px;
+  }
+}
+
+.menu-directory {
+  display: none;
+}
+@media (scripting: none) {
+  .menu-toggle,
+  .hero-worlds,
+  .contact-form {
+    display: none;
+  }
+  @media (max-width: 800px) {
+    .menu-directory {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 13px;
+    }
   }
 }

@@ -423,9 +423,6 @@
 .home-story .contact-copy .muted-heading {
   color: #abbfdf;
 }
-.home-story .contact-note {
-  display: none;
-}
 
 @keyframes orbital-exit {
   to {

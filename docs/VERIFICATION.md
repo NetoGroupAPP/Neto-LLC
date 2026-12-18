@@ -2,7 +2,7 @@
 
 ## Current release
 
-[4.2.0 production QA](../artifacts/4.2.0/RESULTS.md) contains the current measurements, browser and accessibility results, risks and links to the raw summaries. Use the [local instructions](../README.md#verify) to run the build and Playwright. The tests require an unused port 3000 and an environment without service credentials.
+[5.0.0 local release verification](../artifacts/5.0.0/RESULTS.md) contains the current measurements, browser and accessibility results, risks and links to the raw summaries. Use the [local instructions](../README.md#verify) to run the build and Playwright. The tests require an unused port 3000 and an environment without service credentials.
 
 For a repeatable Lighthouse comparison, start a production build with `SITE_URL=http://localhost:3140 npm start -- -p 3140`. Use a second terminal for measurements.
 
@@ -16,7 +16,7 @@ for i in 1 2 3; do
 done
 ```
 
-The recorded comparison held Lighthouse at 13.6.0 using the original local CLI for both builds. The security update now resolves Lighthouse 13.9.0. Record tool versions, compare medians within a version and run with no competing tests. Lab data cannot establish real-user INP or field percentiles.
+The 5.0.0 lab run used Lighthouse 13.9.0. The [archived 4.2.0 comparison](../artifacts/4.2.0/RESULTS.md) used 13.6.0 for the paired runs. Record tool versions, compare medians within a version and run with no competing tests. Lab data cannot establish real-user INP or field percentiles.
 
 ## Archived December 4 baseline
 

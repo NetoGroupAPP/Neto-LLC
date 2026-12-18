@@ -1,0 +1,290 @@
+[
+  {
+    "file": "images/atmosphere/future-horizon.webp",
+    "format": "webp",
+    "width": 1904,
+    "height": 816,
+    "bytes": 27610,
+    "sha256": "ea9932ee88cf42ecd8af8429a82843fccd7c97e68b8db3106ad47d7403b35885"
+  },
+  {
+    "file": "images/atmosphere/orbits.svg",
+    "format": "svg",
+    "width": 1600,
+    "height": 700,
+    "bytes": 658,
+    "sha256": "baae75ce884890be1cc56fb80346b3d8560cbed0f908b74b39770f00ed52b1ff"
+  },
+  {
+    "file": "images/atmosphere/shared-vision.webp",
+    "format": "webp",
+    "width": 1664,
+    "height": 936,
+    "bytes": 70664,
+    "sha256": "b0e3e45582d5dcfc3bda53cf4c1ecf38a632e3a6960f8fa87b6ed286bb1fc53b"
+  },
+  {
+    "file": "images/atmosphere/stars.svg",
+    "format": "svg",
+    "width": 580,
+    "height": 471,
+    "bytes": 812,
+    "sha256": "8dafa05fb04614f71f550325ae222812384d1bde584f4bc02a4256fa21be2718"
+  },
+  {
+    "file": "images/brand/digital-logo.webp",
+    "format": "webp",
+    "width": 725,
+    "height": 725,
+    "bytes": 11206,
+    "sha256": "f2a5b0ea4da41c8090fdf4cd07ca5ac457ebfc3b8c7cd0c665252d765bdc1363"
+  },
+  {
+    "file": "images/brand/group-logo.svg",
+    "format": "svg",
+    "width": 235,
+    "height": 115,
+    "bytes": 8131,
+    "sha256": "61521e9e6bece647d731ac906172c1ffcd195c7bcc63f3e17eef46d3867563c4"
+  },
+  {
+    "file": "images/brand/tech-logo.png",
+    "format": "png",
+    "width": 720,
+    "height": 191,
+    "bytes": 134377,
+    "sha256": "00152e4284ec30b2eb256b9c99d57803cd1b67b3807714885bd075199ad116a9"
+  },
+  {
+    "file": "images/capabilities/artificial-intelligence.webp",
+    "format": "webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 53502,
+    "sha256": "9c93003c256a2bcc9e7372a8f069a6eda783f8eba5ee8e0fa5f889dbca1b335d"
+  },
+  {
+    "file": "images/capabilities/connected-services.webp",
+    "format": "webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 49978,
+    "sha256": "dbed9b9193a2b027be9f4bdf7dd09a19f2c1de129e35ed647d06e9ae6f947bb3"
+  },
+  {
+    "file": "images/capabilities/creative-production.webp",
+    "format": "webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 50176,
+    "sha256": "30a25fdde3903eb36c2596025ba700736675a18640a520a56d8af7c9951caf9f"
+  },
+  {
+    "file": "images/capabilities/digital-growth.webp",
+    "format": "webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 48180,
+    "sha256": "2b7724c6c63882d1985b2c9187465a835bbb67180e080df569668b0d09cc530c"
+  },
+  {
+    "file": "images/capabilities/mobile-products.webp",
+    "format": "webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 28660,
+    "sha256": "0ffbd2c254a22d0a849d46feea09582627bf5e0dabad1c2450564d3bba6f1934"
+  },
+  {
+    "file": "images/capabilities/software-engineering.webp",
+    "format": "webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 34442,
+    "sha256": "06f978e483a286dfde20c2cc73ee577e8b0d5fee081bf27b5a6169c6ff0200fe"
+  },
+  {
+    "file": "images/planets/neto-app-world.webp",
+    "format": "webp",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 175332,
+    "sha256": "2436aeabc6f996d67c6f900990983b467f29bc7575416aa67b37bc41b80c8463"
+  },
+  {
+    "file": "images/planets/neto-core.webp",
+    "format": "webp",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 239054,
+    "sha256": "2796039105ea3d274d4f841614a75393d4c682a1e2c7e9e3e05eea2131af1cd4"
+  },
+  {
+    "file": "images/planets/neto-digital-world.webp",
+    "format": "webp",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 189014,
+    "sha256": "63aaecc2b175432f5787861e470a7d2757b08e9c09d8fd513dbf77b2937dfede"
+  },
+  {
+    "file": "images/planets/neto-tech-world.webp",
+    "format": "webp",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 249404,
+    "sha256": "6f125c9254fb86075c1aac0a6ae60e6e320c52bcf5b75eeb99225503920cfade"
+  },
+  {
+    "file": "images/products/app-home.webp",
+    "format": "webp",
+    "width": 516,
+    "height": 1024,
+    "bytes": 30138,
+    "sha256": "774a52959cdb6cdc122f3bcaa5c2be4c4e31e347d4e70da69340116101b1d765"
+  },
+  {
+    "file": "images/products/app-profile.webp",
+    "format": "webp",
+    "width": 1024,
+    "height": 896,
+    "bytes": 56598,
+    "sha256": "e9d1d6ef8eb5209570c71a556175ed3d0c64aebf46f001466d10582390bffe1e"
+  },
+  {
+    "file": "images/products/app-rewards.webp",
+    "format": "webp",
+    "width": 1024,
+    "height": 896,
+    "bytes": 77248,
+    "sha256": "d88e80347018b6dc9a5aa582063903e74f6f39dab52fad2e5c92da78d797049a"
+  },
+  {
+    "file": "images/products/app-study.webp",
+    "format": "webp",
+    "width": 1024,
+    "height": 896,
+    "bytes": 70830,
+    "sha256": "fc382b3e471c84bed181313fa67d3dcafe0b7bd7fa14360f03312622f2cfbc42"
+  },
+  {
+    "file": "images/products/app-travel.webp",
+    "format": "webp",
+    "width": 1024,
+    "height": 655,
+    "bytes": 55738,
+    "sha256": "aaab12a304cb7435e1eb93b5449cf7d6e52b3bb67d9831b739707129810b9101"
+  },
+  {
+    "file": "images/products/gallery/profile.webp",
+    "format": "webp",
+    "width": 1600,
+    "height": 1400,
+    "bytes": 134366,
+    "sha256": "59b485067e0f50926781d44184cc25139933fb7a2113412e19690d20761b0a17"
+  },
+  {
+    "file": "images/products/gallery/rewards.webp",
+    "format": "webp",
+    "width": 1600,
+    "height": 1400,
+    "bytes": 114608,
+    "sha256": "0f8f8ef7f0641be8006a0bbb2524595f8f5088a0e078c3d5150292fcf38e271c"
+  },
+  {
+    "file": "images/products/gallery/study.webp",
+    "format": "webp",
+    "width": 1600,
+    "height": 1400,
+    "bytes": 123648,
+    "sha256": "ff9aba1c1c7cc0d991e6166b977c90e0be48156c7dd63747f0d437722a92efa0"
+  },
+  {
+    "file": "images/products/gallery/travel.webp",
+    "format": "webp",
+    "width": 2000,
+    "height": 1280,
+    "bytes": 119346,
+    "sha256": "24a444ca574655506b31e297837878341a28802d5e25d6bf291cdaf3c93f4dbb"
+  },
+  {
+    "file": "images/products/google-play.png",
+    "format": "png",
+    "width": 646,
+    "height": 250,
+    "bytes": 4904,
+    "sha256": "f72611e2df8e88204009fd896d05d5e8e83c77009c63943bbffa169559934849"
+  },
+  {
+    "file": "images/projects/neto-digital-services.webp",
+    "format": "webp",
+    "width": 1320,
+    "height": 830,
+    "bytes": 59098,
+    "sha256": "ca2fef2260064cd54899adb04fafa861a51aa5410725a6473b7d49cb667c2879"
+  },
+  {
+    "file": "images/projects/neto-tech.webp",
+    "format": "webp",
+    "width": 1200,
+    "height": 833,
+    "bytes": 31346,
+    "sha256": "8b3c645324ee0cd907a34906d23bf20486d3f3921bc1957de631da5a23628266"
+  },
+  {
+    "file": "images/universe/digital-cinematic.webp",
+    "format": "webp",
+    "width": 1020,
+    "height": 765,
+    "bytes": 150718,
+    "sha256": "52531e4b36f95be2bc8a60a2da30b478c86898c20b340adda385384e0e938c9a"
+  },
+  {
+    "file": "images/universe/neto-universe.webp",
+    "format": "webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 68908,
+    "sha256": "9813c7f45c26d34862f44a09e2e2ee3684c040beaf2076f9070917296996937d"
+  },
+  {
+    "file": "images/universe/overview-cinematic.webp",
+    "format": "webp",
+    "width": 1020,
+    "height": 767,
+    "bytes": 182798,
+    "sha256": "92b77312a6c11c13e44e394becddfd669788eab1e704532594b294b35a185aea"
+  },
+  {
+    "file": "images/universe/platform-cinematic.webp",
+    "format": "webp",
+    "width": 1020,
+    "height": 765,
+    "bytes": 174380,
+    "sha256": "80d04f3d43df9147984b71600db38a427d4c0df7cd199b0064541a93b01aae04"
+  },
+  {
+    "file": "images/universe/social-universe.png",
+    "format": "png",
+    "width": 1200,
+    "height": 675,
+    "bytes": 189789,
+    "sha256": "e6b1f46541c4455ea992d9d67f37755428662b34196edf49faa4349b4ae8bb6a"
+  },
+  {
+    "file": "images/universe/technology-cinematic.webp",
+    "format": "webp",
+    "width": 1020,
+    "height": 765,
+    "bytes": 173454,
+    "sha256": "5d0997bc343a13d3ceb892e09a441ae5b5c7c98d458832672b951284bcd02986"
+  },
+  {
+    "file": "images/universe/universe-cinematic.webp",
+    "format": "webp",
+    "width": 1530,
+    "height": 1188,
+    "bytes": 136672,
+    "sha256": "27ed096ef69ac6ece8d2eec75ae3fb3ddc773a88914caf05821fdbd55917be60"
+  }
+]

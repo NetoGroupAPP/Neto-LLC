@@ -2,12 +2,10 @@ export const ventures = [
   {
     id: "technology",
     name: "Neto Tech",
-    category: "TECHNOLOGY",
     color: "#91b5d6",
-    number: "01",
     title: "Engineering the Digital Future.",
     description:
-      "From an ambitious first idea to the systems behind a growing business. We turn complex challenges into thoughtful, dependable technology.",
+      "Neto Tech builds websites, mobile apps and software that helps teams manage customer relationships and automate daily work.",
     capabilities: [
       "Websites & mobile apps",
       "Custom software & CRM",
@@ -22,12 +20,10 @@ export const ventures = [
   {
     id: "digital",
     name: "Neto Digital",
-    category: "DIGITAL MARKETING",
     color: "#c4a6be",
-    number: "02",
     title: "Turning Creativity Into Growth.",
     description:
-      "Strategy meets storytelling. We bring brands into focus through search, social, campaigns and creative production that work together.",
+      "Neto Digital helps brands reach customers through search and paid campaigns, with video, podcasts and content for social channels.",
     capabilities: [
       "SEO & search visibility",
       "Social media & paid ads",
@@ -42,12 +38,10 @@ export const ventures = [
   {
     id: "platform",
     name: "Neto Group App",
-    category: "MOBILE PLATFORM",
     color: "#9bbfb0",
-    number: "03",
     title: "Your World. Connected.",
     description:
-      "Education, travel and everyday opportunities, brought closer. A connected mobile platform designed to make your next step simpler.",
+      "Explore universities, book a language test and plan a trip with the Neto Group App. One profile keeps your services and referrals together.",
     capabilities: [
       "Study abroad & test preparation",
       "Flights, hotels & tours",

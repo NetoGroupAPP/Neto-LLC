@@ -18,6 +18,7 @@ export function Contact({
   >("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState("");
+  const [unavailable, setUnavailable] = useState(false);
   const started = useRef(0);
   const form = useRef<HTMLFormElement>(null);
   const busy = useRef(false);
@@ -36,6 +37,35 @@ export function Contact({
   }
   useEffect(() => {
     startIfNeeded();
+    const controller = new AbortController();
+    // Keep the homepage static and check runtime configuration only on approach.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        void fetch("/api/contact?availability", {
+          cache: "no-store",
+          signal: controller.signal,
+        })
+          .then(async (response) => {
+            if (
+              response.ok &&
+              (await response.json()).configured === false &&
+              !controller.signal.aborted
+            )
+              setUnavailable(true);
+          })
+          .catch(() => {
+            // An inconclusive check must not block submission. POST is authoritative.
+          });
+      },
+      { rootMargin: "480px" },
+    );
+    observer.observe(form.current!);
+    return () => {
+      observer.disconnect();
+      controller.abort();
+    };
   }, []);
   async function submit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -87,9 +117,10 @@ export function Contact({
         );
         return;
       }
+      setUnavailable(false);
       setStatus("success");
       setNotice(
-        "Your message has been delivered. Thank you for starting a conversation.",
+        "Your message has been delivered to our email provider for sending.",
       );
       form.current?.reset();
       started.current = Date.now();
@@ -165,10 +196,12 @@ export function Contact({
               ? "Discuss a partnership."
               : "Start a conversation."}
           </h2>
-          <p>
-            {initialInterest === "partnership"
-              ? "Tell us about your organization, the market you serve and the role you would like Neto to play."
-              : "Tell us what you want to build or improve. For a specific service, you can also contact the business directly."}
+          <p id="contact-guidance" aria-live="polite">
+            {unavailable && status !== "success"
+              ? "The inquiry form is temporarily unavailable. Use the links below to contact a business directly."
+              : initialInterest === "partnership"
+                ? "Tell us about your organization, the market you serve and the role you would like Neto to play."
+                : "Tell us what you want to build or improve. For a specific service, you can also contact the business directly."}
           </p>
           <nav
             className="contact-guide"
@@ -196,7 +229,14 @@ export function Contact({
             ))}
           </nav>
         </div>
+        <noscript>
+          <p className="form-note">
+            The inquiry form requires JavaScript. You can contact each business
+            through its website.
+          </p>
+        </noscript>
         <form
+          aria-describedby="contact-guidance"
           ref={form}
           method="post"
           action="/api/contact"
@@ -204,12 +244,6 @@ export function Contact({
           noValidate
           className="contact-form"
         >
-          <noscript>
-            <p className="form-note">
-              Please enable JavaScript to use this form, or reach the relevant
-              team through the venture links in the footer.
-            </p>
-          </noscript>
           <div className="form-row">
             {field("name", "Name")}
             {field("email", "Email", true, "email")}

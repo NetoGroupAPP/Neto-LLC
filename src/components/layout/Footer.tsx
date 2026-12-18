@@ -18,7 +18,7 @@ export function Footer() {
         </div>
         <div>
           <p className="eyebrow">EXPLORE</p>
-          <nav aria-label="Footer navigation">
+          <nav id="site-navigation" aria-label="Footer navigation">
             {navigation.map((n) => (
               <Link key={n.id} href={`/#${n.id}`}>
                 {n.label}

@@ -1,0 +1,6 @@
+Local production server with intercepted Redis and email requests. Responses in order are configuration, accepted, limited and quota timeout.
+{"configured":true} 200
+{"success":true} 200
+{"error":"Too many messages. Please try again in 10 minutes."} 429
+{"error":"Contact is temporarily unavailable. Please try again later."} 503
+Mock mail transport calls = 1

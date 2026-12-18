@@ -96,6 +96,11 @@ export function Navbar() {
         <Link href={href("contact")} className="nav-cta">
           Let&apos;s Connect <ArrowUpRight size={15} />
         </Link>
+        <noscript>
+          <a className="menu-directory" href="#site-navigation">
+            Menu
+          </a>
+        </noscript>
         <button
           className="menu-toggle"
           ref={toggle}

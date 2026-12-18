@@ -29,7 +29,7 @@ export default async function ContactPage({
         art="connected"
         label="CONTACT NETO LLC"
         title="Who can help?"
-        description="Choose Neto Tech for engineering, Neto Digital for marketing or Neto Group for the app. Send partnership proposals and general inquiries to Neto LLC."
+        description="Choose Neto Tech for engineering, Neto Digital for marketing or Neto Group for the app. Neto LLC handles partnership and general inquiries."
       />
       <Contact key={initialInterest} initialInterest={initialInterest} />
     </main>

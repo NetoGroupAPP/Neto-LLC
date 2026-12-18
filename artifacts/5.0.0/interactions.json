@@ -1,0 +1,68 @@
+{
+  "firefox": {
+    "version": "159.0",
+    "checks": [
+      "hero",
+      "journey",
+      "motion toggle",
+      "sticky product",
+      "gallery",
+      "mobile menu",
+      "validation",
+      "work filters"
+    ],
+    "errors": [],
+    "webgl": true,
+    "events": [
+      32,
+      24
+    ],
+    "csp": [],
+    "form": [
+      "contact-name"
+    ]
+  },
+  "webkit": {
+    "version": "27.2",
+    "checks": [
+      "hero",
+      "journey",
+      "motion toggle",
+      "sticky product",
+      "gallery",
+      "mobile menu",
+      "validation",
+      "work filters"
+    ],
+    "errors": [],
+    "webgl": true,
+    "events": [
+      16,
+      16
+    ],
+    "csp": [],
+    "form": [
+      "contact-name"
+    ]
+  },
+  "chromium": {
+    "version": "159.0.8154.6",
+    "checks": [
+      "hero",
+      "journey",
+      "motion toggle",
+      "sticky product",
+      "gallery",
+      "mobile menu",
+      "validation",
+      "work filters"
+    ],
+    "errors": [],
+    "webgl": true,
+    "events": [],
+    "csp": [],
+    "form": [
+      "contact-name"
+    ]
+  }
+}

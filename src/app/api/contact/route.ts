@@ -29,6 +29,25 @@ function reply(error: string, status: number, reason?: string) {
     { status, headers: { "Cache-Control": "no-store" } },
   );
 }
+function hasDeliveryConfig() {
+  return Boolean(
+    process.env.RESEND_API_KEY?.trim() &&
+    process.env.CONTACT_FROM_EMAIL?.trim() &&
+    process.env.CONTACT_TO_EMAIL?.trim(),
+  );
+}
+function hasProductionLimit() {
+  return Boolean(limiter && process.env.RATE_LIMIT_SALT?.trim());
+}
+
+// Public configuration signal only. No messages, quota consumption or provider calls.
+export function GET() {
+  return NextResponse.json(
+    { configured: hasProductionLimit() && hasDeliveryConfig() },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
+
 export async function POST(request: NextRequest) {
   const origin = request.headers.get("origin");
   const allowed = process.env.SITE_URL || "https://netollc.com";
@@ -52,7 +71,7 @@ export async function POST(request: NextRequest) {
   if (Number(request.headers.get("content-length") || 0) > 20000)
     return reply("Your message is too long.", 413);
   // Production requires durable rate limits across workers. Only trust forwarded IPs behind a host that overwrites them.
-  if (!dev && (!limiter || !process.env.RATE_LIMIT_SALT?.trim()))
+  if (!dev && !hasProductionLimit())
     return reply(
       "Contact is temporarily unavailable. Please explore our venture websites to reach the relevant team.",
       503,
@@ -123,13 +142,9 @@ export async function POST(request: NextRequest) {
       "Please review your message and try again in a few seconds.",
       400,
     );
-  if (
-    !process.env.RESEND_API_KEY ||
-    !process.env.CONTACT_FROM_EMAIL ||
-    !process.env.CONTACT_TO_EMAIL
-  )
+  if (!hasDeliveryConfig())
     return reply(
-      "Contact delivery is not available yet. Please reach the relevant team through our venture websites below.",
+      "Contact delivery is not available yet. Please reach the relevant team through our venture websites.",
       503,
       "delivery_configuration",
     );
