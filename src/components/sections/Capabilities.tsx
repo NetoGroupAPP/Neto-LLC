@@ -30,7 +30,68 @@ const capabilities = [
     link: "https://netodigital.co/",
   },
 ];
-export function Capabilities() {
+export function Capabilities({ home = false }: { home?: boolean }) {
+  if (home)
+    return (
+      <section className="section expertise" id="capabilities">
+        <div className="container">
+          <div className="expertise-heading">
+            <SectionHeading label="Our capabilities">
+              Good thinking.
+              <br />
+              <span className="muted-heading">Put to work.</span>
+            </SectionHeading>
+            <svg viewBox="0 0 680 245" className="signal" aria-hidden="true">
+              <defs>
+                <linearGradient id="signal-light">
+                  <stop stopColor="#3897ff" stopOpacity="0" />
+                  <stop offset=".2" stopColor="#67baff" />
+                  <stop offset=".56" stopColor="#bcc9ff" />
+                  <stop offset=".82" stopColor="#c080ff" />
+                  <stop offset="1" stopColor="#c080ff" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <g stroke="url(#signal-light)" fill="none">
+                {Array.from({ length: 32 }, (_, i) => (
+                  <path
+                    key={i}
+                    opacity={0.24 + i * 0.014}
+                    strokeWidth=".8"
+                    d={`M0 ${164 - i * 2} C 175 ${214 - i * 7},177 ${-118 + i * 8},337 ${109 + i * 1.8} S 514 ${173 - i * 11},680 ${127 + i}`}
+                  />
+                ))}
+              </g>
+            </svg>
+          </div>
+          <div className="disciplines">
+            {Array.from(new Set(capabilities.map((c) => c.team))).map(
+              (team) => (
+                <div key={team}>
+                  <p className="discipline-name">{team}</p>
+                  {capabilities
+                    .filter((c) => c.team === team)
+                    .map((c) => (
+                      <a
+                        href={c.link}
+                        key={c.name}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <h3>
+                          {c.name}
+                          <ArrowUpRight size={20} aria-hidden />
+                        </h3>
+                        <p>{c.description}</p>
+                      </a>
+                    ))}
+                </div>
+              ),
+            )}
+          </div>
+        </div>
+      </section>
+    );
+
   return (
     <section className="section capabilities-section" id="capabilities">
       <div className="container capabilities-layout">

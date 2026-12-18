@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-export function OwnedWork() {
+export function OwnedWork({ home = false }: { home?: boolean }) {
   return (
     <section className="section owned-work" id="work">
       <div className="container">
@@ -11,11 +11,13 @@ export function OwnedWork() {
             <br />
             <span className="muted-heading">Part of our own.</span>
           </SectionHeading>
-          <p className="section-aside">
-            Our products and business websites.
-            <br />
-            Explore them firsthand.
-          </p>
+          {!home && (
+            <p className="section-aside">
+              Our products and business websites.
+              <br />
+              Explore them firsthand.
+            </p>
+          )}
         </div>
         <a
           className="featured-work"
@@ -34,11 +36,19 @@ export function OwnedWork() {
             />
           </div>
           <div className="work-project-copy">
-            <p className="eyebrow">OWN PRODUCT / MOBILE PLATFORM</p>
+            <p className="eyebrow">
+              {home ? "Mobile platform" : "OWN PRODUCT / MOBILE PLATFORM"}
+            </p>
             <h3>
-              One place.
-              <br />
-              Your next possibilities.
+              {home ? (
+                "Neto Group App"
+              ) : (
+                <>
+                  One place.
+                  <br />
+                  Your next possibilities.
+                </>
+              )}
             </h3>
             <p>
               Neto Group brings study abroad, travel, visa assistance and test
@@ -74,7 +84,7 @@ export function OwnedWork() {
               target="_blank"
               rel="noopener noreferrer"
               className="owned-site"
-              data-reveal
+              data-reveal={home ? undefined : true}
             >
               <div className="site-preview">
                 <Image
@@ -82,7 +92,7 @@ export function OwnedWork() {
                   width={1200}
                   height={833}
                   alt={`Actual ${w.name} website homepage`}
-                  sizes="(max-width: 700px) 90vw, 45vw"
+                  sizes="(max-width: 700px) 90vw, 52vw"
                 />
               </div>
               <div className="site-caption">

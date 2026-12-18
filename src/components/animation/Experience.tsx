@@ -14,22 +14,23 @@ export function Experience() {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const el = entry.target as HTMLElement;
+          // Limit the mask to typography. Project imagery already has a
+          // scroll-driven reveal and interactive copy must stay unclipped.
+          const masked = pathname !== "/" || el.matches(".section-heading");
           animations.push(
             el.animate(
               [
                 {
-                  transform: "translateY(22px)",
-                  opacity: 1,
-                  clipPath: "inset(0 0 8% 0)",
+                  transform: masked ? "translateY(20px)" : "translateY(10px)",
+                  clipPath: masked ? "inset(0 0 8% 0)" : "none",
                 },
                 {
                   transform: "translateY(0)",
-                  opacity: 1,
-                  clipPath: "inset(0 0 0 0)",
+                  clipPath: masked ? "inset(0)" : "none",
                 },
               ],
               {
-                duration: 850,
+                duration: masked ? 800 : 440,
                 easing: "cubic-bezier(.22,1,.36,1)",
                 fill: "none",
               },

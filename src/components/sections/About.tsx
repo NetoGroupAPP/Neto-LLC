@@ -1,3 +1,4 @@
+import { Principles } from "./Principles";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 export function About() {
@@ -24,36 +25,7 @@ export function About() {
             </a>
           </div>
         </div>
-        <div className="purpose-pillars">
-          {[
-            {
-              n: "01",
-              title: "Build",
-              text: "Software that serves a purpose.",
-              color: "#91b5d6",
-            },
-            {
-              n: "02",
-              title: "Grow",
-              text: "Brands with something to say.",
-              color: "#c4a6be",
-            },
-            {
-              n: "03",
-              title: "Connect",
-              text: "Services that open doors.",
-              color: "#9bbfb0",
-            },
-          ].map((p) => (
-            <div key={p.n} data-reveal>
-              <span className="eyebrow" style={{ color: p.color }}>
-                {p.n}
-              </span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </div>
-          ))}
-        </div>
+        <Principles />
       </div>
     </section>
   );

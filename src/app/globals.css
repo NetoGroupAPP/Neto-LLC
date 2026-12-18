@@ -526,27 +526,6 @@ p {
 .about-copy .inline-link {
   margin-top: 30px;
 }
-.purpose-pillars {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-  margin-top: 80px;
-}
-.purpose-pillars > div {
-  border-top: 1px solid #ffffff24;
-  padding-top: 25px;
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  align-items: center;
-}
-.purpose-pillars h3 {
-  font-size: 30px;
-}
-.purpose-pillars p {
-  grid-column: 2;
-  font-size: 13px;
-  margin-top: 12px;
-}
 /* The product has its own warmer, quieter visual world. */
 .product-section {
   background: #151611;
@@ -577,24 +556,23 @@ p {
   min-width: 0;
   background: radial-gradient(ellipse at 50% 50%, #363a2640, transparent 70%);
 }
-.product-stage {
+.product-frames {
   position: relative;
   z-index: 2;
   width: 100%;
   aspect-ratio: 1.14;
 }
-.product-stage > div {
-  height: 100%;
+.product-frames > div {
+  position: absolute;
+  inset: 0;
 }
-.product-stage img {
+.product-frames img {
   height: 100%;
   width: 100%;
   object-fit: contain;
   filter: drop-shadow(0 30px 20px #0005);
 }
-.phone-home {
-  display: none;
-}
+
 .product-phone-caption {
   display: flex;
   gap: 12px;
@@ -812,43 +790,6 @@ p {
   color: #a8aa9c;
   display: block;
   margin-top: 18px;
-}
-.vision-section {
-  padding: 115px 0;
-  background: #c7cbb8;
-  color: #1a1d15;
-  position: relative;
-  overflow: hidden;
-}
-.vision-content {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  column-gap: 80px;
-  align-items: end;
-}
-.vision-content > .eyebrow {
-  grid-column: 1/-1;
-  margin-bottom: 45px;
-  color: #4c5240;
-}
-.vision-content h2 {
-  font-size: clamp(44px, 4.9vw, 74px);
-}
-.vision-content h2 span {
-  color: #515b41;
-}
-.vision-aside p {
-  color: #414936;
-  font-size: 16px;
-  max-width: 390px;
-}
-.vision-aside .inline-link {
-  margin-top: 27px;
-  border-color: #60694f;
-  color: #27301e;
-}
-.vision-aside .inline-link:hover {
-  color: #000;
 }
 .contact-section {
   background: #090909;
@@ -1199,9 +1140,6 @@ p {
   .contact-grid {
     gap: 65px;
   }
-  .vision-content {
-    gap: 45px;
-  }
   .company-ventures > a {
     grid-template-columns: 1fr 1fr 25px;
   }
@@ -1295,19 +1233,6 @@ p {
     font-size: 12px;
     max-width: 200px;
   }
-  .purpose-pillars {
-    gap: 25px;
-    margin-top: 60px;
-  }
-  .purpose-pillars > div {
-    grid-template-columns: 25px 1fr;
-  }
-  .purpose-pillars h3 {
-    font-size: 25px;
-  }
-  .purpose-pillars p {
-    font-size: 12px;
-  }
   .product-journey {
     grid-template-columns: 1fr 1fr;
     gap: 30px;
@@ -1342,16 +1267,6 @@ p {
   .capabilities-layout {
     grid-template-columns: 1fr;
     gap: 50px;
-  }
-  .vision-content {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-  .vision-content > .eyebrow {
-    margin-bottom: 0;
-  }
-  .vision-aside p {
-    max-width: 500px;
   }
   .contact-grid {
     gap: 40px;
@@ -1506,25 +1421,6 @@ p {
   .about-copy > p + p {
     font-size: 14px;
   }
-  .purpose-pillars {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    margin-top: 45px;
-  }
-  .purpose-pillars > div {
-    grid-template-columns: 28px 92px 1fr;
-    align-items: start;
-    padding-top: 20px;
-    gap: 10px;
-  }
-  .purpose-pillars p {
-    grid-column: auto;
-    margin-top: 0;
-    text-align: right;
-  }
-  .purpose-pillars h3 {
-    font-size: 25px;
-  }
   .inline-link {
     font-size: 12px;
   }
@@ -1617,18 +1513,6 @@ p {
   }
   .capability-row p {
     font-size: 13px;
-  }
-  .vision-section {
-    padding: 75px 0;
-  }
-  .vision-content {
-    gap: 30px;
-  }
-  .vision-content h2 {
-    font-size: 41px;
-  }
-  .vision-aside p {
-    font-size: 14px;
   }
   .contact-grid {
     grid-template-columns: 1fr;
@@ -1757,13 +1641,6 @@ p {
     grid-template-columns: 1fr;
     gap: 0;
   }
-  .purpose-pillars > div {
-    grid-template-columns: 22px 80px 1fr;
-    gap: 8px;
-  }
-  .purpose-pillars p {
-    font-size: 11px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -1778,6 +1655,24 @@ p {
     scroll-behavior: auto !important;
   }
   .scene-ready .universe-fallback {
+    opacity: 1;
+  }
+}
+
+@media (scripting: none) {
+  .product-journey {
+    display: block;
+  }
+  .phone-sticky {
+    display: none;
+  }
+  .product-proof {
+    display: block;
+    max-width: 440px;
+    margin-block: 24px;
+    position: relative;
+  }
+  .product-feature {
     opacity: 1;
   }
 }

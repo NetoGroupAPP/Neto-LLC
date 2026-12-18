@@ -318,24 +318,6 @@
   transform: translate(-50%, -50%);
 }
 
-.ecosystem-section:has(+ .product-section)::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: min(350px, 50%);
-  z-index: -1;
-  background:
-    radial-gradient(ellipse 68% 300px at 35% 100%, #0f51405e, transparent),
-    linear-gradient(transparent, #151611);
-}
-.ecosystem-section + .product-section {
-  border-top: 0;
-  background-image: radial-gradient(
-    ellipse 68% 300px at 35% 0%,
-    #0f51405e,
-    transparent
-  );
-}
 @keyframes journey-progress {
   from {
     transform: scaleX(0);
@@ -409,15 +391,13 @@
     }
   }
   @supports (animation-timeline: view()) {
-    .ecosystem-scene,
-    .ecosystem-section::after {
+    .ecosystem-scene {
       --entry-opacity: 0.1;
     }
     .journey-header,
     .ecosystem-scene,
     .venture-tabs,
-    .world-copy,
-    .ecosystem-section::after {
+    .world-copy {
       animation: universe-in linear both;
       animation-timeline: --journey;
       animation-range: entry 0% entry 46%;
@@ -428,9 +408,6 @@
     }
     .world-copy {
       animation-range: entry 29% entry 68%;
-    }
-    .ecosystem-section::after {
-      animation-range: cover 32% cover 50%;
     }
   }
 }

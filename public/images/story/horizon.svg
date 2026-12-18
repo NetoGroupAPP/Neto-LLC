@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="atmosphere" cx="1390" cy="2500" r="2480" gradientUnits="userSpaceOnUse">
+      <stop offset=".80" stop-color="#08090d"/>
+      <stop offset=".85" stop-color="#0d1420"/>
+      <stop offset=".872" stop-color="#203452"/>
+      <stop offset=".878" stop-color="#48699a"/>
+      <stop offset=".879" stop-color="#92bfff"/>
+      <stop offset=".8792" stop-color="#c5e3ff"/>
+      <stop offset=".88" stop-color="#608be0"/>
+      <stop offset=".883" stop-color="#396dd4" stop-opacity=".9"/>
+      <stop offset=".89" stop-color="#325db8" stop-opacity=".67"/>
+      <stop offset=".91" stop-color="#344a8c" stop-opacity=".35"/>
+      <stop offset=".955" stop-color="#513782" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#593370" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun">
+      <stop stop-color="white"/>
+      <stop offset=".05" stop-color="#effdff" stop-opacity=".99"/>
+      <stop offset=".18" stop-color="#b6e0ff" stop-opacity=".83"/>
+      <stop offset=".48" stop-color="#689cff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#536dff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x2="1" y2="0">
+      <stop stop-color="#a9bfff" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#87ceff"/>
+      <stop offset=".67" stop-color="#fff"/>
+      <stop offset="1" stop-color="#ae98ff" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0H1600V900H0Z" fill="url(#atmosphere)"/>
+  <g fill="none" stroke="url(#rim)">
+    <circle cx="1390" cy="2500" r="2180" stroke-width="1.8"/>
+    <circle cx="1390" cy="2500" r="2185" opacity=".38"/>
+    <circle cx="1390" cy="2500" r="2214" opacity=".13"/>
+    <path d="M-40 690Q915 -76 1720 233" opacity=".29"/>
+    <path d="M325 940Q1278 190 1670 286" opacity=".16"/>
+  </g>
+  <g transform="translate(1080 342) rotate(-8.2)" fill="url(#sun)">
+    <ellipse rx="434" ry="87" opacity=".63"/>
+    <ellipse rx="235" ry="15"/>
+    <ellipse rx="119" ry="4"/>
+    <ellipse rx="60" ry="33" opacity=".6"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -12,25 +12,39 @@ import {
 import { productFeatures, productLinks } from "@/data/products";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 const icons = [GraduationCap, Plane, Users, UserRound];
-export function AppShowcase() {
+export function AppShowcase({ home = false }: { home?: boolean }) {
   const reduced = useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting)
-            setActive(Number((e.target as HTMLElement).dataset.feature));
-        });
-      },
-      { rootMargin: "-25% 0px -35% 0px", threshold: 0.15 },
-    );
-    root.current
-      ?.querySelectorAll("[data-feature]")
-      .forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    // A narrow band at reading height picks the same feature in both
+    // directions, even when two articles are visible together.
+    const features =
+      root.current!.querySelectorAll<HTMLElement>("[data-feature]");
+    let observer: IntersectionObserver;
+    function observe() {
+      observer?.disconnect();
+      const center = Math.round(window.innerHeight * 0.54);
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting)
+              setActive(Number((entry.target as HTMLElement).dataset.feature));
+          }
+        },
+        {
+          rootMargin: `-${center}px 0px -${window.innerHeight - center - 1}px 0px`,
+        },
+      );
+      features.forEach((el) => observer.observe(el));
+    }
+    observe();
+    window.addEventListener("resize", observe);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", observe);
+    };
   }, []);
   return (
     <section className="section product-section" id="products">
@@ -63,48 +77,36 @@ export function AppShowcase() {
               } as React.CSSProperties
             }
           >
-            <div
-              className="product-stage"
-              data-active-product={productFeatures[active].id}
-            >
-              <AnimatePresence mode="wait" initial={false}>
+            <div className="product-frames">
+              {productFeatures.map((feature, i) => (
                 <m.div
-                  key={active}
-                  initial={{ opacity: 0, y: reduced ? 0 : 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
+                  key={feature.id}
+                  className={active === i ? "product-stage" : undefined}
+                  data-active-product={active === i ? feature.id : undefined}
+                  aria-hidden={active !== i}
+                  initial={false}
+                  animate={{ opacity: active === i ? 1 : 0 }}
                   transition={{
-                    duration: reduced ? 0 : 0.5,
-                    ease: [0.22, 1, 0.36, 1],
+                    duration: reduced ? 0 : 0.4,
+                    ease: "easeInOut",
                   }}
                 >
-                  {
-                    <Image
-                      src={productFeatures[active].image}
-                      alt={productFeatures[active].alt}
-                      width={1024}
-                      height={896}
-                      sizes="(max-width: 800px) 90vw, 620px"
-                    />
-                  }
+                  <Image
+                    src={feature.image}
+                    alt={feature.alt}
+                    width={1024}
+                    height={feature.id === "travel" ? 655 : 896}
+                    sizes="(max-width: 800px) 45vw, (min-width: 1600px) 760px, 620px"
+                  />
                 </m.div>
-              </AnimatePresence>
+              ))}
             </div>
-            <div className="phone-home mobile-phone" aria-hidden="true">
-              {
-                <Image
-                  src="/images/products/app-home.webp"
-                  alt="Official Neto Group mobile app home screen showing education, travel and test preparation services"
-                  width={516}
-                  height={1024}
-                  sizes="(max-width: 700px) 230px, 280px"
-                />
-              }
-            </div>
-            <div className="product-phone-caption">
-              <span className="status-dot" />
-              <span>EDUCATION. TRAVEL. OPPORTUNITY.</span>
-            </div>
+            {!home && (
+              <div className="product-phone-caption">
+                <span className="status-dot" />
+                <span>EDUCATION. TRAVEL. OPPORTUNITY.</span>
+              </div>
+            )}
           </div>
           <div className="product-features">
             {productFeatures.map((f, i) => {
@@ -116,23 +118,26 @@ export function AppShowcase() {
                   data-feature={i}
                   style={{ "--product-accent": f.color } as React.CSSProperties}
                 >
-                  <div className="feature-number">
-                    <span>0{i + 1} / 04</span>
-                    <Icon size={19} />
-                  </div>
-                  <p className="eyebrow">{f.label}</p>
+                  {!home && (
+                    <div className="feature-number">
+                      <span>0{i + 1} / 04</span>
+                      <Icon size={19} />
+                    </div>
+                  )}
+                  <p className="eyebrow">
+                    {home && <Icon size={18} aria-hidden />}
+                    {f.label}
+                  </p>
                   <h3>{f.title}</h3>
                   <p>{f.description}</p>
                   <div className="product-proof">
-                    {
-                      <Image
-                        src={f.image}
-                        alt={f.alt}
-                        width={1024}
-                        height={f.id === "travel" ? 655 : 896}
-                        sizes="(max-width: 700px) 90vw, 460px"
-                      />
-                    }
+                    <Image
+                      src={f.image}
+                      alt={f.alt}
+                      width={1024}
+                      height={f.id === "travel" ? 655 : 896}
+                      sizes="(max-width: 700px) 90vw, 460px"
+                    />
                   </div>
                   <a
                     className="inline-link"

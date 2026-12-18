@@ -2,8 +2,8 @@ import { ArrowUpRight } from "lucide-react";
 export function Vision() {
   return (
     <section className="vision-section" id="vision">
+      <div className="horizon" aria-hidden="true" />
       <div className="container vision-content" data-reveal>
-        <p className="eyebrow">A SHARED DIRECTION</p>
         <h2>
           Built here.
           <br />
