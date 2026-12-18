@@ -156,6 +156,20 @@
 .world-posters {
   transition: opacity 0.45s ease;
 }
+/* Match the stills' circular falloff as the camera approaches a world.
+   Otherwise the edge of the core stays in frame on wide displays. */
+.ecosystem-art .webgl-layer {
+  mask-image: radial-gradient(circle closest-side, black 78%, transparent 106%);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  transition:
+    opacity 0.45s ease,
+    mask-size 1.45s ease-in-out;
+  mask-size: 100% 100%;
+}
+.ecosystem-section[data-world="overview"] .webgl-layer {
+  mask-size: 300% 300%;
+}
 .ecosystem-art.scene-ready .webgl-layer {
   opacity: 1;
 }
@@ -408,6 +422,12 @@
     }
     .world-copy {
       animation-range: entry 29% entry 68%;
+    }
+    /* A fragment jump can reach the pinned stage before the browser
+       samples its entry timeline. Keep direct links in their final pose. */
+    .ecosystem-section:target
+      :is(.journey-header, .ecosystem-scene, .venture-tabs, .world-copy) {
+      animation-name: none;
     }
   }
 }

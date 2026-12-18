@@ -25,7 +25,7 @@
 .sky > div {
   position: absolute;
   inset: 0 0 -100px;
-  background: url(/images/story/stars.svg) repeat;
+  background: url(/images/atmosphere/stars.svg) repeat;
 }
 .home-story .hero-bottom {
   border: 0;
@@ -70,7 +70,7 @@
 }
 .about-section::before {
   inset: -45% 0 30%;
-  background: url(/images/story/orbits.svg) center / 100% 100% no-repeat;
+  background: url(/images/atmosphere/orbits.svg) center / 100% 100% no-repeat;
   opacity: 0.68;
 }
 .about-section::after {
@@ -80,6 +80,14 @@
     radial-gradient(ellipse 46% 48% at 13% 52%, #1c46813d, transparent),
     radial-gradient(ellipse 40% 35% at 54% 64%, #48225f26, transparent),
     radial-gradient(ellipse 45% 39% at 94% 68%, #15473933, transparent);
+}
+.home-story .shared-light {
+  width: 100%;
+  height: clamp(134px, 12vw, 210px);
+  object-fit: cover;
+  margin-top: 22px;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(90deg, transparent, #000 10% 90%, transparent);
 }
 .home-story .about-section {
   padding-block: clamp(76px, 9vw, 150px) clamp(55px, 7vw, 108px);
@@ -98,7 +106,7 @@
   position: relative;
   grid-template-columns: repeat(3, 1fr);
   gap: 4vw;
-  margin-top: clamp(64px, 7vw, 106px);
+  margin-top: clamp(48px, 5vw, 84px);
 }
 .principles::before {
   position: absolute;
@@ -195,69 +203,6 @@
       transparent
     );
 }
-.home-story .product-section {
-  padding-block: clamp(54px, 7vw, 120px) 50px;
-}
-.home-story .product-section .muted-heading {
-  color: #91c2b0;
-}
-.home-story .product-section .section-top {
-  margin-bottom: 0;
-}
-.home-story .product-intro {
-  margin: 26px 0 clamp(38px, 5vw, 80px);
-  color: #c2c9c5;
-}
-.home-story .product-feature {
-  opacity: 1;
-  border-color: #e6fff624;
-  transition: border-color var(--transition);
-  padding-block: clamp(30px, 4vw, 65px);
-}
-.home-story .product-feature.is-active {
-  border-color: var(--product-accent);
-}
-.home-story .product-feature .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #c3cecc;
-}
-.home-story .product-feature .eyebrow svg {
-  color: var(--product-accent);
-  flex: none;
-}
-.home-story .product-feature h3 {
-  max-width: 11em;
-  font-size: clamp(31px, 3vw, 51px);
-}
-.home-story .product-feature > p:not(.eyebrow) {
-  color: #bfc4c3;
-  font-size: clamp(14px, 1.08vw, 17px);
-}
-.home-story .phone-sticky {
-  top: max(104px, calc((100svh - 560px) / 2));
-  height: min(67svh, 685px);
-  background: none;
-}
-.home-story .product-frames {
-  max-height: 100%;
-}
-.home-story .phone-sticky::before,
-.home-story .product-proof::before {
-  content: "";
-  position: absolute;
-  inset: -8%;
-  background: radial-gradient(ellipse closest-side, currentColor, transparent);
-  color: var(--product-accent);
-  opacity: 0.14;
-  transition: color var(--transition);
-  pointer-events: none;
-}
-.home-story .product-footnote {
-  margin-top: 28px;
-}
-
 /* The product and the two sites share an asymmetric editorial spread. */
 .home-story .owned-work {
   padding-block: clamp(70px, 8vw, 145px) 0;
@@ -347,49 +292,59 @@
   margin-top: 8px;
 }
 
-/* A single strand of light joins engineering and creative practice. */
+/* Studio stills share the page background. */
 .expertise {
   padding-block: clamp(84px, 10vw, 182px) clamp(45px, 6vw, 100px);
 }
-.expertise-heading {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  align-items: center;
-  gap: 3vw;
-}
-.signal {
-  width: 110%;
-  max-width: none;
-  pointer-events: none;
+.expertise-heading h2 {
+  font-size: clamp(42px, 4.7vw, 84px);
 }
 .disciplines {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: clamp(44px, 9vw, 180px);
-  margin-top: clamp(45px, 5vw, 80px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(32px, 5vw, 90px);
+  margin-top: clamp(45px, 5vw, 82px);
 }
 .disciplines > div {
   --tone: var(--blue);
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
 }
-.disciplines > div + div {
+.disciplines > div:nth-child(2) {
   --tone: var(--purple);
 }
+.disciplines > div:nth-child(3) {
+  --tone: var(--green);
+}
 .discipline-name {
-  margin-bottom: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--tone) 28%, transparent);
 }
 .disciplines a {
   display: block;
-  padding-block: clamp(20px, 2vw, 32px);
+  padding-block: 26px 18px;
 }
-.disciplines a + a {
-  border-top: 1px solid #ffffff2b;
+.disciplines img,
+.capability-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: lighten;
+  transition: transform var(--transition, 440ms) var(--ease);
+}
+.disciplines img {
+  margin-bottom: 26px;
+}
+.disciplines a:is(:hover, :focus-visible) img,
+.capability-row:is(:hover, :focus-visible) img {
+  transform: translateY(-5px) scale(1.035);
 }
 .disciplines h3 {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  font-size: clamp(27px, 2.45vw, 44px);
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(24px, 2vw, 36px);
   transition: color var(--hover);
 }
 .disciplines svg {
@@ -397,10 +352,10 @@
   color: var(--tone);
 }
 .disciplines a p {
-  max-width: 43ch;
-  color: #aeb5c2;
-  margin-top: 14px;
-  font-size: clamp(14px, 1.06vw, 17px);
+  color: #b3bac7;
+  margin-top: 12px;
+  max-width: 42ch;
+  font-size: clamp(14px, 1.05vw, 17px);
 }
 /* An unbroken horizon and a quieter shadow behind the form. */
 .home-story .vision-section {
@@ -414,10 +369,16 @@
 .horizon {
   position: absolute;
   z-index: -1;
-  inset: 13% -7% -13% 0;
-  background: url(/images/story/horizon.svg) center / 100% 100% no-repeat;
+  inset: 7% 0 -12%;
+  mix-blend-mode: lighten;
   mask-image: linear-gradient(transparent, black 20% 78%, transparent 100%);
   pointer-events: none;
+}
+.horizon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% center;
 }
 .home-story .vision-content {
   display: block;
@@ -489,8 +450,7 @@
       animation-timeline: --journey;
       animation-range: exit 0% exit 65%;
     }
-    .home-story .site-preview,
-    .home-story .signal {
+    .home-story .site-preview {
       animation: unmask linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 85%;
@@ -541,10 +501,6 @@
   .home-story .about-section::before {
     inset: -24% -30% 48%;
   }
-  .home-story .phone-sticky {
-    top: 23svh;
-    height: 49svh;
-  }
   .home-story .owned-work h2,
   .expertise h2 {
     font-size: clamp(37px, 5.5vw, 44px);
@@ -593,27 +549,6 @@
   .home-story .owned-work h2,
   .expertise h2 {
     font-size: clamp(37px, 10vw, 50px);
-  }
-  .expertise-heading {
-    display: block;
-    position: relative;
-  }
-  .expertise .signal {
-    position: absolute;
-    inset: 6% auto auto 57%;
-    width: 73%;
-    opacity: 0.65;
-    z-index: -1;
-  }
-  .disciplines {
-    grid-template-columns: 100%;
-    row-gap: 28px;
-  }
-  .disciplines h3 {
-    font-size: clamp(24px, 6.6vw, 30px);
-  }
-  .disciplines a p {
-    margin-top: 10px;
   }
   .home-story .vision-section {
     min-height: auto;
@@ -676,31 +611,6 @@
     grid-column: 1/-1;
     margin: 0;
   }
-  .home-story .product-section .section-top {
-    gap: 18px;
-  }
-  .home-story .product-section {
-    padding-bottom: 26px;
-  }
-  .home-story .product-feature {
-    border: 0;
-  }
-  .home-story .product-feature .eyebrow {
-    gap: 8px;
-    font-size: 9px;
-  }
-  .home-story .product-proof {
-    margin: 22px 0 0;
-  }
-  .home-story .product-feature + .product-feature {
-    margin-top: 20px;
-  }
-  .home-story .product-footnote {
-    margin-top: 22px;
-  }
-  .home-story .product-intro {
-    margin-block: 20px;
-  }
 }
 @media (max-width: 359px) {
   .home-story .featured-work {
@@ -720,5 +630,60 @@
       animation-timeline: --hero;
       animation-range: exit 25% exit 95%;
     }
+  }
+}
+
+@media (max-width: 1000px) {
+  .disciplines {
+    grid-template-columns: 1fr;
+    row-gap: 48px;
+  }
+  .disciplines > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: 5vw;
+  }
+  .discipline-name {
+    grid-column: 1/-1;
+  }
+  .disciplines a {
+    padding-block: 20px 0;
+  }
+  .disciplines img {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .home-story .shared-light {
+    height: clamp(100px, 24vw, 175px);
+    margin-top: 14px;
+  }
+  .home-story .about-grid {
+    gap: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .home-story .expertise h2 {
+    font-size: clamp(36px, 9.5vw, 48px);
+    max-width: 7.5em;
+  }
+  .disciplines h3 {
+    align-items: flex-start;
+    gap: 3px;
+    font-size: clamp(19px, 5.2vw, 25px);
+  }
+  .disciplines a p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .disciplines svg {
+    width: 15px;
+  }
+  .disciplines img {
+    height: 28vw;
+    object-fit: contain;
+  }
+  .home-story .horizon {
+    inset: 46% -18% -8% -32%;
   }
 }

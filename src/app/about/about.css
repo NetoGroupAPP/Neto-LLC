@@ -1,0 +1,356 @@
+.about-page {
+  background: #090a0b;
+  overflow: clip;
+}
+.about-page p:not(.eyebrow),
+.about-page dd {
+  color: #babfc4;
+}
+.profile-heading {
+  padding-block: clamp(166px, 14vw, 228px) clamp(70px, 7vw, 112px);
+  position: relative;
+  isolation: isolate;
+  background: #090a0b;
+}
+.profile-heading > div,
+.profile-heading > p {
+  position: relative;
+  z-index: 1;
+}
+.profile-heading h1 {
+  font-size: clamp(68px, 7.25vw, 122px);
+  letter-spacing: -0.078em;
+  line-height: 1.03;
+  margin-top: 36px;
+}
+.profile-heading h1 span {
+  display: block;
+  color: #a7b3bf;
+}
+.profile-heading img {
+  position: absolute;
+  top: 22%;
+  right: -18%;
+  width: 64%;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(
+    ellipse 51% 47% at center,
+    black 38%,
+    transparent 98%
+  );
+}
+.profile-heading > p:not(.eyebrow) {
+  margin-top: 38px;
+  font-size: clamp(18px, 1.6vw, 25px);
+  line-height: 1.5;
+  max-width: 49ch;
+  letter-spacing: -0.025em;
+}
+.business-map {
+  border-block: 1px solid #ffffff24;
+  padding-block: clamp(60px, 6.5vw, 105px) clamp(72px, 8vw, 140px);
+}
+.business-map h2 {
+  text-align: center;
+  font-size: clamp(34px, 3.4vw, 55px);
+}
+.company-ventures,
+.venture-websites,
+.business-principles > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6vw;
+}
+.company-ventures {
+  position: relative;
+  padding-top: 96px;
+}
+.company-ventures:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  top: 24px;
+  height: 32px;
+  background: linear-gradient(#eee8, #b190c9);
+}
+.company-ventures:after {
+  content: "";
+  position: absolute;
+  top: 55px;
+  height: 1px;
+  left: calc((100% - 12vw) / 6);
+  right: calc((100% - 12vw) / 6);
+  background: linear-gradient(90deg, #8ebff3, #cba5de, #8addbd);
+}
+.company-ventures article {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  text-align: center;
+  align-items: center;
+}
+.company-ventures article:before,
+.company-ventures article:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -41px;
+  width: 1px;
+  height: 38px;
+  background: linear-gradient(var(--tint), transparent);
+}
+.company-ventures article:after {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  translate: -3px -3px;
+  background: var(--tint);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--tint) 45%, transparent);
+}
+.venture-mark {
+  display: grid;
+  height: 92px;
+  place-items: center;
+  margin-bottom: 22px;
+}
+.venture-mark img {
+  width: auto;
+  max-width: 100%;
+  height: 65px;
+  object-fit: contain;
+}
+[data-business="technology"] .venture-mark img {
+  height: 35px;
+  background: white;
+  border-radius: 3px;
+}
+[data-business="digital"] .venture-mark img {
+  filter: invert(1);
+  height: 80px;
+}
+.company-ventures .eyebrow {
+  text-transform: uppercase;
+  color: var(--tint);
+}
+.company-ventures h3 {
+  font-size: clamp(27px, 2.55vw, 46px);
+  margin: 12px 0 20px;
+}
+.company-ventures p:not(.eyebrow) {
+  max-width: 34ch;
+  line-height: 1.65;
+  font-size: clamp(14px, 1.12vw, 18px);
+}
+.company-ventures p + p {
+  padding-block: 15px 32px;
+}
+.company-ventures .inline-link {
+  margin-top: auto;
+  color: var(--tint);
+}
+.venture-websites {
+  text-align: center;
+  margin-top: 15px;
+}
+.venture-websites a {
+  display: inline-flex;
+  justify-self: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  font-size: 14px;
+}
+.venture-websites a:hover {
+  color: #a3c9ed;
+}
+.purpose-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9vw;
+  padding-block: clamp(85px, 10vw, 165px);
+}
+.purpose-section h2,
+.business-principles h2 {
+  font-size: clamp(44px, 4.4vw, 78px);
+  line-height: 1.06;
+  letter-spacing: -0.065em;
+}
+.purpose-section h2 {
+  margin-top: 22px;
+}
+.purpose-section h2 span {
+  color: #9dabbc;
+  display: block;
+}
+.purpose-section img {
+  width: 95%;
+  mix-blend-mode: lighten;
+  margin-top: 38px;
+}
+.about-page .purpose-section .purpose-lead {
+  font-size: clamp(26px, 2.3vw, 38px);
+  color: white;
+  letter-spacing: -0.04em;
+  line-height: 1.27;
+  margin-bottom: 26px;
+}
+.purpose-section p:not(.eyebrow),
+.purpose-section dd,
+.business-principles p {
+  font-size: clamp(15px, 1.16vw, 18px);
+  line-height: 1.7;
+}
+.purpose-section dl {
+  margin-top: 34px;
+}
+.purpose-section dl div {
+  display: grid;
+  grid-template-columns: 23% 1fr;
+  border-top: 1px solid #ffffff25;
+  gap: 12px;
+  padding-block: 20px;
+}
+.purpose-section dt {
+  font-size: 18px;
+  color: #dae1ef;
+}
+.business-principles {
+  padding-bottom: clamp(82px, 9vw, 145px);
+}
+.business-principles > div {
+  gap: 4vw;
+  margin-top: 54px;
+}
+.business-principles h3 {
+  border-top: 1px solid #ffffff32;
+  padding-block: 26px 16px;
+  letter-spacing: -0.04em;
+  font-size: clamp(24px, 1.9vw, 34px);
+}
+@media (max-width: 1000px) {
+  .company-ventures,
+  .venture-websites {
+    gap: 3vw;
+  }
+  .company-ventures:after {
+    left: calc((100% - 6vw) / 6);
+    right: calc((100% - 6vw) / 6);
+  }
+  .profile-heading img {
+    top: 16%;
+    right: -20%;
+  }
+  .profile-heading h1 {
+    font-size: 7.7vw;
+  }
+  .purpose-section {
+    gap: 5vw;
+  }
+  .purpose-section dl div {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .profile-heading {
+    padding-block: 136px 54px;
+  }
+  .profile-heading h1 {
+    font-size: clamp(43px, 11vw, 74px);
+    margin-top: 24px;
+    text-wrap: balance;
+  }
+  .profile-heading img {
+    position: relative;
+    width: 115%;
+    max-width: none;
+    right: 7%;
+    height: clamp(118px, 30vw, 180px);
+    object-fit: cover;
+    mask-image: linear-gradient(90deg, transparent, black 18% 83%, transparent);
+    margin-top: 16px;
+  }
+  .profile-heading > p:not(.eyebrow) {
+    font-size: 17px;
+    margin-top: 15px;
+  }
+  .business-map h2 {
+    text-align: left;
+  }
+  .company-ventures,
+  .business-principles > div,
+  .purpose-section {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .company-ventures {
+    padding: 40px 0 0 30px;
+  }
+  .company-ventures:after {
+    display: none;
+  }
+  .company-ventures:before {
+    left: 3px;
+    top: 45px;
+    height: calc(100% - 44px);
+    background: linear-gradient(#8ebff3, #cba5de, #8addbd, transparent);
+  }
+  .company-ventures article {
+    text-align: left;
+    align-items: flex-start;
+  }
+  .company-ventures article:before {
+    display: none;
+  }
+  .company-ventures article:after {
+    left: -27px;
+    top: 26px;
+  }
+  .venture-mark {
+    height: 52px;
+    margin-bottom: 18px;
+  }
+  .venture-mark img {
+    height: 48px;
+  }
+  [data-business="technology"] .venture-mark img {
+    height: 29px;
+  }
+  [data-business="digital"] .venture-mark img {
+    height: 60px;
+  }
+  .company-ventures h3 {
+    font-size: 31px;
+    margin-bottom: 13px;
+  }
+  .company-ventures p + p {
+    padding-block: 9px 18px;
+  }
+  .venture-websites {
+    display: flex;
+    gap: 6px 18px;
+    flex-wrap: wrap;
+    margin-top: 36px;
+    border-top: 1px solid #fff2;
+    padding-top: 18px;
+  }
+  .venture-websites a {
+    font-size: 13px;
+  }
+  .purpose-section img {
+    max-width: 360px;
+    margin: 24px auto 0;
+  }
+  .purpose-section {
+    padding-block: 64px;
+  }
+  .business-principles > div {
+    margin-top: 30px;
+    gap: 25px;
+  }
+  .business-principles h3 {
+    padding-block: 20px 10px;
+  }
+}

@@ -1,0 +1,73 @@
+1440 products initial [
+  4,
+  116678,
+  [
+    'app-study.webp',
+    'app-travel.webp',
+    'app-rewards.webp',
+    'app-profile.webp'
+  ]
+]
+1440 products scrolled [
+  4,
+  116678,
+  [
+    'app-study.webp',
+    'app-travel.webp',
+    'app-rewards.webp',
+    'app-profile.webp'
+  ]
+]
+1440 home initial [
+  4,
+  116678,
+  [
+    'app-study.webp',
+    'app-rewards.webp',
+    'app-travel.webp',
+    'app-profile.webp'
+  ]
+]
+1440 home scrolled [
+  5,
+  134058,
+  [
+    'app-study.webp',
+    'app-rewards.webp',
+    'app-travel.webp',
+    'app-profile.webp',
+    'app-home.webp'
+  ]
+]
+390 products initial [
+  4,
+  116678,
+  [
+    'app-study.webp',
+    'app-rewards.webp',
+    'app-travel.webp',
+    'app-profile.webp'
+  ]
+]
+390 products scrolled [
+  4,
+  116678,
+  [
+    'app-study.webp',
+    'app-rewards.webp',
+    'app-travel.webp',
+    'app-profile.webp'
+  ]
+]
+390 home initial [ 2, 58466, [ 'app-study.webp', 'app-travel.webp' ] ]
+390 home scrolled [
+  5,
+  128024,
+  [
+    'app-study.webp',
+    'app-travel.webp',
+    'app-rewards.webp',
+    'app-profile.webp',
+    'app-home.webp'
+  ]
+]

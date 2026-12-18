@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-export const alt = "Neto LLC — Independent worlds. Shared ambition.";
+export const alt = "Neto LLC | Independent worlds. Shared ambition.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export default async function Image() {
@@ -14,7 +14,7 @@ export default async function Image() {
         display: "flex",
         width: "100%",
         height: "100%",
-        background: "#090909",
+        background: "#06070a",
         color: "#eeede9",
         padding: 70,
         position: "relative",
@@ -26,14 +26,14 @@ export default async function Image() {
       <img
         src={`data:image/png;base64,${image.toString("base64")}`}
         alt=""
-        width={820}
-        height={550}
+        width={1200}
+        height={675}
         style={{
           position: "absolute",
-          right: -160,
-          top: 40,
+          right: -68,
+          top: -18,
           objectFit: "contain",
-          opacity: 0.75,
+          opacity: 1,
         }}
       />
       <div
@@ -51,7 +51,7 @@ export default async function Image() {
         style={{
           display: "flex",
           flexDirection: "column",
-          fontSize: 76,
+          fontSize: 61,
           letterSpacing: -4,
           lineHeight: 1.08,
         }}

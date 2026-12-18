@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { IntroArt } from "@/components/ui/DetailIntro";
 export default function NotFound() {
   return (
     <main id="main" className="detail-page">
-      <div className="container detail-intro">
+      <div className="container detail-intro" data-art="core">
+        <IntroArt subject="core" />
         <p className="eyebrow">404 / OUTSIDE THE ORBIT</p>
         <h1>A little off course.</h1>
         <p>

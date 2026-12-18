@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { projects } from "@/data/projects";
 import { company } from "@/data/company";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -7,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ecosystem",
     "/products",
     "/work",
+    ...projects.map((p) => "/work/" + p.slug),
     "/contact",
     "/privacy",
     "/legal",

@@ -16,11 +16,11 @@ Open http://localhost:3000. To test production mode locally, set `SITE_URL=http:
 
 ## Implemented
 
-- Complete home narrative: hero, purpose, interactive ecosystem, product journey, six capability cards, work gateway, vision horizon, contact and footer.
-- `/about`, `/ecosystem`, `/products`, `/work`, `/contact`, custom error and 404 pages. Main navigation follows the connected home journey.
+- Complete home narrative: hero, purpose, interactive ecosystem, product journey, six capabilities, project portfolio, vision horizon, contact and footer.
+- `/about`, `/ecosystem`, `/products`, `/work`, `/work/[slug]`, `/contact`, custom error and 404 pages. Main navigation follows the connected home journey.
 - Space Grotesk / Inter / IBM Plex Mono, locally served through Next Font; brief color tokens, responsive layouts, original orbital identity.
 - Shader-based Three.js / React Three Fiber planets, three elliptical orbits, batched stars, pointer parallax, hover, selection and camera movement. Desktop scenes load on proximity; render loops pause offscreen and in background tabs. No remote models or texture dependencies.
-- Deterministic original SVG universe and capability artwork. Mobile, reduced-motion and unavailable WebGL use the static universe. Force it manually with `?visual=static`.
+- Locally served WebP studio artwork and static renders of the interactive cameras. Mobile, reduced-motion and unavailable WebGL use the static universe. Force it manually with `?visual=static`.
 - GSAP/ScrollTrigger reveals and converging streams, loaded after scrolling; Motion venture and product transitions; a short, skippable, once-per-tab intro. Scrolling remains native.
 - Sticky desktop product stage changes official product imagery as features enter view. Mobile uses stacked product stories and authentic phone artwork.
 - Keyboard tabs (arrows, Home, End), fullscreen mobile menu, focus trap, Escape, scroll locking, skip link, accessible form messages and reduced-motion support.
@@ -44,14 +44,16 @@ The production handler fails closed with HTTP 503 if durable rate limiting or em
 - `src/data/company.ts`: parent identity and navigation.
 - `src/data/ventures.ts`: three ventures, verified links and capabilities.
 - `src/data/products.ts`: official product imagery, Google Play link, optional App Store link.
-- `src/data/projects.ts`: typed case study schema, categories, approval gate. Add approved records with `approved: true` to reveal case studies and filtering automatically.
-- `scripts/generate-art.mjs`: regenerate original universe fallback and six SVG capability artworks with `node scripts/generate-art.mjs`.
+- `src/data/projects.ts` supplies the portfolio, project pages and sitemap. Begin with a draft. Confirm the business, sources, permission and individual image approvals before setting `verified`, `permission` and `status: "published"`. Filters adapt to the published records.
+- `src/data/corporate.ts` holds approved leadership profiles and parent results. Each metric needs attribution, a source and a measurement period.
+- [Corporate portfolio review](artifacts/4.1.6/RESULTS.md) and [before and after gallery](artifacts/4.1.6/index.html).
+- Run `node scripts/render-universe.mjs` with the app running locally to refresh the universe stills, social preview source and mobile product composition. See [art direction](docs/ART_DIRECTION.md) and [asset manifest](docs/ASSET_MANIFEST.md).
 - [Asset manifest](docs/ASSET_MANIFEST.md): provenance, verification and replacements.
 - [Release checklist](docs/RELEASE.md): outstanding business/configuration decisions.
 - [Desktop preview](docs/previews/desktop.png) and [mobile preview](docs/previews/mobile.png).
 - [Verification results](docs/VERIFICATION.md): actual build, browser and performance results.
 
-No clients, project results, testimonials, team profiles, legal registration, Dubai office or store availability claims were invented. The public venture sites were checked on **4 December 2026**. Parent-specific legal and social links are deliberately absent until approved; existing app policies were not copied as parent-company policies.
+The portfolio currently presents the Neto Group App and the two business websites. Public client mentions alone do not establish permission to republish case studies. Parent legal details and social profiles await confirmation. Review the existing website information and privacy notice before launch.
 
 ## Verify
 

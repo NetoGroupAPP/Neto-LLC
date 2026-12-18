@@ -1,4 +1,5 @@
 "use client";
+import { ventures } from "@/data/ventures";
 import { useState, useRef } from "react";
 import {
   ArrowUpRight,
@@ -6,7 +7,11 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
-export function Contact() {
+export function Contact({
+  initialInterest = "",
+}: {
+  initialInterest?: string;
+}) {
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
@@ -99,7 +104,7 @@ export function Contact() {
               ? "you@company.com"
               : name === "organization"
                 ? "Company or organization"
-                : "+977"
+                : "Include country code"
         }
       />
       {errors[name] && (
@@ -113,28 +118,42 @@ export function Contact() {
     <section id="contact" className="section contact-section">
       <div className="container contact-grid">
         <div className="contact-copy" data-reveal>
-          <p className="eyebrow">START A CONVERSATION</p>
+          <p className="eyebrow">CONTACT NETO LLC</p>
           <h2>
-            Let&apos;s Build
-            <br />
-            What&apos;s Next.
-            <br />
-            <span className="muted-heading">Together.</span>
+            {initialInterest === "partnership"
+              ? "Discuss a partnership."
+              : "Start a conversation."}
           </h2>
           <p>
-            Have an idea, a challenge, or a new possibility?
-            <br />
-            We&apos;d love to hear where you want to go.
+            {initialInterest === "partnership"
+              ? "Tell us about your organization, the market you serve and the role you would like Neto to play."
+              : "Tell us what you want to build or improve. For a specific service, you can also contact the business directly."}
           </p>
-          <div className="contact-orbit" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <i />
-          </div>
-          <p className="eyebrow contact-note">
-            GREAT THINGS START WITH A CONNECTION.
-          </p>
+          <nav
+            className="contact-guide"
+            aria-label="Contact a business directly"
+          >
+            {ventures.map((v) => (
+              <a
+                key={v.id}
+                href={v.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {v.name}
+                <span>
+                  {
+                    {
+                      technology: "Engineering",
+                      digital: "Marketing",
+                      platform: "App services",
+                    }[v.id]
+                  }
+                </span>
+                <ArrowUpRight size={16} />
+              </a>
+            ))}
+          </nav>
         </div>
         <form
           ref={form}
@@ -166,19 +185,23 @@ export function Contact() {
             <select
               id="contact-interest"
               name="interest"
-              defaultValue=""
+              defaultValue={initialInterest}
               required
               aria-invalid={!!errors.interest}
               aria-describedby={errors.interest ? "interest-error" : undefined}
             >
               <option value="" disabled>
-                Select a world
+                Select an interest
               </option>
-              <option value="technology">Technology</option>
-              <option value="digital marketing">Digital marketing</option>
-              <option value="app">Neto Group App</option>
-              <option value="partnership">Partnership</option>
-              <option value="general">General inquiry</option>
+              <option value="technology">Technology · Neto Tech</option>
+              <option value="digital marketing">
+                Digital marketing · Neto Digital
+              </option>
+              <option value="app">Mobile application · Neto Group App</option>
+              <option value="partnership">
+                Business partnership · Neto LLC
+              </option>
+              <option value="general">General inquiry · Neto LLC</option>
             </select>
             {errors.interest && (
               <span className="field-error" id="interest-error">

@@ -18,9 +18,9 @@ export default function LegalPage() {
         <article>
           <h2>About this website</h2>
           <p>
-            netollc.com presents the Neto ecosystem: Neto Tech, Neto Digital and
-            the Neto Group mobile platform. It provides business information and
-            a contact inquiry form.
+            Neto LLC introduces Neto Tech, Neto Digital and the Neto Group App
+            on this site. It provides business information and a contact inquiry
+            form.
           </p>
           <p>
             This website does not accept bookings, process payments or submit
@@ -50,8 +50,9 @@ export default function LegalPage() {
           <h2>Product and project imagery</h2>
           <p>
             The Neto Group application is shown using official product imagery.
-            The portfolio identifies Neto’s own platforms and business websites.
-            It does not present these as commissioned client case studies.
+            The <Link href="/work">portfolio</Link> identifies the business
+            behind each platform. A business website profile describes the site
+            and its services. It does not credit a development contractor.
           </p>
         </article>
         <article>

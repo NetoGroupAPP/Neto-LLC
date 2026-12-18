@@ -1,8 +1,10 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 const capabilities = [
   {
     name: "Software & platforms",
+    artwork: "software-engineering",
     description:
       "Websites, mobile apps, CRM systems and dashboards built around your operations.",
     team: "Neto Tech",
@@ -10,6 +12,7 @@ const capabilities = [
   },
   {
     name: "AI & automation",
+    artwork: "artificial-intelligence",
     description:
       "Connect inquiries, workflows and internal tools to reduce repetitive work.",
     team: "Neto Tech",
@@ -17,6 +20,7 @@ const capabilities = [
   },
   {
     name: "Brand & digital growth",
+    artwork: "digital-growth",
     description:
       "Search, social and paid campaigns shaped around your audience and goals.",
     team: "Neto Digital",
@@ -24,12 +28,30 @@ const capabilities = [
   },
   {
     name: "Film, content & production",
+    artwork: "creative-production",
     description:
       "Brand films, podcasts, interviews and creative content with a clear point of view.",
     team: "Neto Digital",
     link: "https://netodigital.co/",
   },
+  {
+    name: "Mobile products",
+    artwork: "mobile-products",
+    description:
+      "Plan your studies and travel in one place with the Neto Group App.",
+    team: "Neto Group App",
+    link: "https://netogroup.ai/",
+  },
+  {
+    name: "Connected services",
+    artwork: "connected-services",
+    description:
+      "Access visa support, manage your profile and keep track of referrals and rewards.",
+    team: "Neto Group App",
+    link: "https://netogroup.ai/about-us/",
+  },
 ];
+
 export function Capabilities({ home = false }: { home?: boolean }) {
   if (home)
     return (
@@ -37,31 +59,8 @@ export function Capabilities({ home = false }: { home?: boolean }) {
         <div className="container">
           <div className="expertise-heading">
             <SectionHeading label="Our capabilities">
-              Good thinking.
-              <br />
-              <span className="muted-heading">Put to work.</span>
+              Good thinking. <span className="muted-heading">Put to work.</span>
             </SectionHeading>
-            <svg viewBox="0 0 680 245" className="signal" aria-hidden="true">
-              <defs>
-                <linearGradient id="signal-light">
-                  <stop stopColor="#3897ff" stopOpacity="0" />
-                  <stop offset=".2" stopColor="#67baff" />
-                  <stop offset=".56" stopColor="#bcc9ff" />
-                  <stop offset=".82" stopColor="#c080ff" />
-                  <stop offset="1" stopColor="#c080ff" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <g stroke="url(#signal-light)" fill="none">
-                {Array.from({ length: 32 }, (_, i) => (
-                  <path
-                    key={i}
-                    opacity={0.24 + i * 0.014}
-                    strokeWidth=".8"
-                    d={`M0 ${164 - i * 2} C 175 ${214 - i * 7},177 ${-118 + i * 8},337 ${109 + i * 1.8} S 514 ${173 - i * 11},680 ${127 + i}`}
-                  />
-                ))}
-              </g>
-            </svg>
           </div>
           <div className="disciplines">
             {Array.from(new Set(capabilities.map((c) => c.team))).map(
@@ -77,6 +76,13 @@ export function Capabilities({ home = false }: { home?: boolean }) {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
+                        <Image
+                          src={`/images/capabilities/${c.artwork}.webp`}
+                          alt=""
+                          width={1280}
+                          height={720}
+                          sizes="(max-width: 700px) 44vw, (max-width: 1600px) 30vw, 460px"
+                        />
                         <h3>
                           {c.name}
                           <ArrowUpRight size={20} aria-hidden />
@@ -101,7 +107,7 @@ export function Capabilities({ home = false }: { home?: boolean }) {
           <span className="muted-heading">Put to work.</span>
         </SectionHeading>
         <div className="capability-rows">
-          {capabilities.map((c, i) => (
+          {capabilities.map((c) => (
             <a
               key={c.name}
               href={c.link}
@@ -110,7 +116,13 @@ export function Capabilities({ home = false }: { home?: boolean }) {
               className="capability-row"
               data-reveal
             >
-              <span className="eyebrow">0{i + 1}</span>
+              <Image
+                src={`/images/capabilities/${c.artwork}.webp`}
+                alt=""
+                width={1280}
+                height={720}
+                sizes="160px"
+              />
               <div>
                 <h3>{c.name}</h3>
                 <p>{c.description}</p>

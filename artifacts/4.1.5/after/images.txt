@@ -1,0 +1,78 @@
+1440 products initial [ 2, 57932, [ 'app-home.webp', 'app-study.webp' ] ]
+1440 products before gallery expansion [
+  6,
+  165192,
+  [
+    'app-home.webp',
+    'app-study.webp',
+    'app-travel.webp',
+    'google-play.png',
+    'app-rewards.webp',
+    'app-profile.webp'
+  ]
+]
+1440 products scrolled [
+  7,
+  236814,
+  [
+    'app-home.webp',
+    'app-study.webp',
+    'app-travel.webp',
+    'google-play.png',
+    'app-rewards.webp',
+    'app-profile.webp',
+    'gallery/study.webp'
+  ]
+]
+1440 home initial [ 1, 17380, [ 'app-home.webp' ] ]
+1440 home scrolled [
+  6,
+  165192,
+  [
+    'app-home.webp',
+    'app-study.webp',
+    'google-play.png',
+    'app-travel.webp',
+    'app-rewards.webp',
+    'app-profile.webp'
+  ]
+]
+390 products initial [ 3, 33710, [ 'app-home.webp', 'google-play.png', 'app-study.webp' ] ]
+390 products before gallery expansion [
+  6,
+  77898,
+  [
+    'app-home.webp',
+    'google-play.png',
+    'app-study.webp',
+    'app-travel.webp',
+    'app-rewards.webp',
+    'app-profile.webp'
+  ]
+]
+390 products scrolled [
+  7,
+  113074,
+  [
+    'app-home.webp',
+    'google-play.png',
+    'app-study.webp',
+    'app-travel.webp',
+    'app-rewards.webp',
+    'app-profile.webp',
+    'gallery/study.webp'
+  ]
+]
+390 home initial [ 1, 11346, [ 'app-home.webp' ] ]
+390 home scrolled [
+  6,
+  77898,
+  [
+    'app-home.webp',
+    'google-play.png',
+    'app-study.webp',
+    'app-travel.webp',
+    'app-rewards.webp',
+    'app-profile.webp'
+  ]
+]

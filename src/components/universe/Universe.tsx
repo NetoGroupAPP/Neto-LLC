@@ -25,11 +25,12 @@ export function Universe({
   onSelect?: (id: VentureId) => void;
 }) {
   const root = useRef<HTMLDivElement>(null);
+  const [nearby, setNearby] = useState(false);
   const [enabled, setEnabled] = useState(false);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("visual") === "static")
-      return;
+    const forceStatic =
+      new URLSearchParams(window.location.search).get("visual") === "static";
     let timer: ReturnType<typeof setTimeout>;
     // Use the poster alone on small screens and when motion is disabled.
     const desktop = window.matchMedia(
@@ -37,36 +38,42 @@ export function Universe({
     );
     const observer = new IntersectionObserver(
       ([e]) => {
-        if (desktop.matches && e.isIntersecting) {
-          timer = setTimeout(
-            () => {
-              try {
-                const canvas = document.createElement("canvas");
-                const context = canvas.getContext("webgl2");
-                if (context) {
-                  context.getExtension("WEBGL_lose_context")?.loseContext();
-                  setEnabled(true);
-                }
-              } catch {}
-            },
-            ecosystem ? 50 : 900,
-          );
-          observer.disconnect();
+        if (!e.isIntersecting) return;
+        observer.disconnect();
+        if (!desktop.matches || forceStatic) {
+          if (ecosystem) setNearby(true);
+          return;
         }
+        timer = setTimeout(
+          () => {
+            try {
+              const canvas = document.createElement("canvas");
+              const context = canvas.getContext("webgl2");
+              if (context) {
+                context.getExtension("WEBGL_lose_context")?.loseContext();
+                setEnabled(true);
+                return;
+              }
+            } catch {}
+            if (ecosystem) setNearby(true);
+          },
+          ecosystem ? 50 : 900,
+        );
       },
       { rootMargin: "200px" },
     );
     const update = () => {
-      if (desktop.matches && root.current) {
-        observer.observe(root.current);
-      } else {
-        clearTimeout(timer);
-        observer.disconnect();
+      clearTimeout(timer);
+      observer.disconnect();
+      if (!desktop.matches || forceStatic) {
         setEnabled(false);
         setReady(false);
       }
+      if (root.current && (ecosystem || (desktop.matches && !forceStatic))) {
+        observer.observe(root.current);
+      }
     };
-    if (desktop.matches && root.current) observer.observe(root.current);
+    update();
     desktop.addEventListener("change", update);
     return () => {
       desktop.removeEventListener("change", update);
@@ -74,7 +81,12 @@ export function Universe({
       observer.disconnect();
     };
   }, [ecosystem]);
+  // Keep the overview in the server markup. Warm the close-ups together
+  // on approach for swipes, without fetching every poster at first paint.
   const poster = ecosystem && selected ? posters[selected] : overview;
+  const stills =
+    nearby && !enabled ? [overview, technology, digital, platform] : [overview];
+  if (selected && !stills.includes(poster) && !ready) stills.push(poster);
   const alt = selected
     ? descriptions[selected]
     : "Three blue, violet and emerald worlds orbit a dark core with illuminated silver rings";
@@ -85,13 +97,13 @@ export function Universe({
     >
       {ecosystem ? (
         <div className="world-posters" role="img" aria-label={alt}>
-          {[overview, technology, digital, platform].map((image) => (
+          {stills.map((image) => (
             <Image
               key={image.src}
               className={image === poster ? "universe-fallback" : undefined}
               src={image}
               alt=""
-              sizes="(max-width: 740px) 100vw, (max-width: 1550px) 55vw, 860px"
+              sizes="(max-width: 740px) 90vw, (max-width: 1100px) 46vw, (max-width: 1550px) 50vw, 810px"
             />
           ))}
         </div>
@@ -112,6 +124,7 @@ export function Universe({
           ecosystem={ecosystem}
           onReady={() => setReady(true)}
           onFailure={() => {
+            if (ecosystem) setNearby(true);
             setReady(false);
             setEnabled(false);
           }}

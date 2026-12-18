@@ -1,0 +1,11 @@
+200 https://netogroup.ai/
+200 https://netogroup.ai/about-us/
+200 https://netogroup.ai/earnings-rewards/
+200 https://netogroup.ai/faqs/
+200 https://netogroup.ai/services/flight-booking/
+200 https://netogroup.ai/services/hotel-booking/
+200 https://netogroup.ai/services/referral-program/
+200 https://netogroup.ai/services/study-abroad/
+200 https://netogroup.ai/services/travel-tour/
+200 https://netogroup.ai/services/visa-services/
+200 https://play.google.com/store/apps/details?id=com.netogroupnp.app

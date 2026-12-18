@@ -2,7 +2,7 @@ export const company = {
   name: "Neto LLC",
   url: "https://netollc.com",
   description:
-    "Neto connects software engineering, digital marketing and mobile services for education and travel. Built in Nepal. Thinking globally.",
+    "Neto LLC connects Neto Tech, Neto Digital and the Neto Group App. Explore our businesses, digital products and partnership opportunities.",
   // Official parent-brand mark, parent contact details and legal identity await approval.
   logo: null,
   email: null,

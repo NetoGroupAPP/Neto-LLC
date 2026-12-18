@@ -1,16 +1,28 @@
 import { pageMetadata } from "@/lib/metadata";
-import { DetailIntro } from "@/components/ui/DetailIntro";
 import { Portfolio } from "@/components/sections/Portfolio";
-export const metadata = pageMetadata("Our Work | Neto LLC", "/work");
+import { Partnership } from "@/components/sections/Corporate";
+import "./work.css";
+
+export const metadata = pageMetadata(
+  "Products, Platforms and Projects | Neto LLC",
+  "/work",
+  "Explore the Neto Group App, the Neto Tech website and Neto Digital’s marketing platform. See each business’s work and find the right team for a project.",
+);
 export default function WorkPage() {
   return (
-    <main id="main" className="detail-page">
-      <DetailIntro
-        label="IDEAS INTO IMPACT"
-        title="A look at what we’re building."
-        description="Explore Neto’s own mobile platform and business websites. A direct view of the products and services within our group."
-      />
+    <main id="main" className="work-page">
+      <header className="container work-heading">
+        <div>
+          <p className="eyebrow">NETO LLC / PORTFOLIO</p>
+          <h1>Our work.</h1>
+        </div>
+        <p>
+          Explore the Neto Group App and the business websites for Neto Tech and
+          Neto Digital.
+        </p>
+      </header>
       <Portfolio />
+      <Partnership />
     </main>
   );
 }

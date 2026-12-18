@@ -60,11 +60,9 @@ export default function RootLayout({
               "@type": "Organization",
               name: company.name,
               url: company.url,
-              sameAs: [
-                "https://netotech.net/",
-                "https://netodigital.co/",
-                "https://netogroup.ai/",
-              ],
+              "@id": company.url + "/#organization",
+              description: company.description,
+              slogan: "One Vision. Infinite Possibilities.",
             }),
           }}
         />

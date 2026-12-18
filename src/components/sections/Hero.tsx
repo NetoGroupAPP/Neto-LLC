@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Universe } from "@/components/universe/Universe";
 import { ventures, type VentureId } from "@/data/ventures";
@@ -21,15 +22,15 @@ export function Hero() {
         </h1>
         <p className="hero-description">
           We build technology, grow brands and connect people to global
-          opportunities. Three businesses. One Neto.
+          opportunities. Two specialist businesses. One mobile platform.
         </p>
         <div className="hero-actions">
           <a className="button button-primary" href="#ecosystem">
             Explore our universe <ArrowUpRight size={18} />
           </a>
-          <a className="button button-text" href="/work">
+          <Link className="button button-text" href="/work">
             Discover our work <ArrowUpRight size={17} />
-          </a>
+          </Link>
         </div>
       </div>
       <div className="container hero-bottom">

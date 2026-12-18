@@ -12,9 +12,8 @@ export function Footer() {
             <Brand />
           </Link>
           <p>
-            Independent expertise. Shared ambition.
-            <br />
-            Technology, brands and global opportunities.
+            Neto LLC brings together Neto Tech, Neto Digital and the Neto Group
+            App.
           </p>
         </div>
         <div>
@@ -28,7 +27,7 @@ export function Footer() {
           </nav>
         </div>
         <div>
-          <p className="eyebrow">OUR BUSINESSES</p>
+          <p className="eyebrow">BUSINESSES &amp; PRODUCTS</p>
           <nav aria-label="Our ventures">
             {ventures.map((v) => (
               <a

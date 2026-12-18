@@ -9,7 +9,8 @@ import {
   type ReactNode,
   type ComponentRef,
 } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { getImageProps } from "next/image";
+import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 import {
   AdditiveBlending,
@@ -17,10 +18,11 @@ import {
   Group,
   MathUtils,
   ShaderMaterial,
+  TextureLoader,
   Vector3,
 } from "three";
 import type { VentureId } from "@/data/ventures";
-import { fragment, vertex } from "./materials";
+import { fragment, materials, vertex } from "./materials";
 import {
   JourneyCamera,
   fieldOfView,
@@ -135,11 +137,23 @@ function Planet({
 }) {
   const group = useRef<Group>(null);
   const name = path?.id ?? "core";
+  const surface = materials[name];
+  // Next supplies a 2x map for the desktop stage. R3F caches it across
+  // both scenes, and the mobile fallback never imports this component.
+  const { props } = getImageProps({
+    src: `/images/planets/${surface.image}.webp`,
+    alt: "",
+    width: 375,
+    height: 375,
+  });
+  const portrait = useLoader(TextureLoader, props.src);
   const radius = path?.radius ?? 1.89;
   const index = path ? paths.indexOf(path) : -1;
   const material = useRef<ShaderMaterial>(null);
   const uniforms = useMemo(
     () => ({
+      portrait: { value: portrait },
+      disc: { value: new Vector3(...surface.disc).divideScalar(1200) },
       time: { value: 0 },
       gain: { value: 1 },
       focus: { value: 0 },
@@ -147,7 +161,7 @@ function Planet({
         value: new Color(path?.color ?? "#ffffff").convertLinearToSRGB(),
       },
     }),
-    [path],
+    [path, portrait, surface],
   );
   const position = useMemo(
     () => (path ? orbitPoint(path, path.phase) : new Vector3()),

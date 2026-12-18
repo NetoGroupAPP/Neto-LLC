@@ -7,18 +7,18 @@ The application runs locally. These are concrete remaining launch requirements, 
 - Resend API key, verified sender domain/address and destination mailbox.
 - Upstash Redis URL/token and random IP-hash salt.
 - Exact public `SITE_URL`, trusted host/proxy forwarded-IP configuration and a controlled live delivery check.
-- Parent privacy review covering contact data, Resend and Upstash processing/retention. Add approved `/privacy` and `/terms` pages and footer links when supplied. Those routes currently return 404; app legal policies are not reused as parent policies.
+- Parent privacy review covering contact data, Resend and Upstash processing/retention. Review the existing `/privacy` and `/legal` pages and supply any required terms.
 
 ## Required business signoff
 
 - Approve the proposed typographic parent brand, colors and orbital identity or supply official parent artwork.
-- Confirm the legal parent company name before publishing `Neto LLC`; no jurisdiction, registration number, headquarters or Dubai office claims are in the site.
+- Confirm the registered name, jurisdiction, relationships and any public identifiers separately. The site uses the existing Neto LLC brand.
 - Confirm the official marketing product screenshots remain current. Dedicated visa/test/flight/hotel screens are still needed for individual screen-level storytelling.
 - Confirm ownership/permission for all supplied company media.
 
 ## Optional content currently hidden
 
-App Store badge, leadership, project case studies, testimonials, parent phone/email/social links, careers and insights. Google Play is verified and linked. Add only real content with approval. The work route remains a useful inquiry/venture gateway without fabricated client work.
+App Store badge, leadership, client case studies, testimonials, parent phone/email/social links, careers and insights. Google Play is verified and linked. Add only real content with approval. The work route includes three first-party profiles. See the [project review](../artifacts/4.1.6/RESULTS.md) for outstanding approvals.
 
 ## Deployment checks
 

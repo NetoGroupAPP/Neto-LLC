@@ -1,0 +1,145 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "Neto LLC | Technology, Creativity & Digital Innovation",
+      "canonical": "https://netollc.com/",
+      "og": "https://netollc.com/opengraph-image?02c6effced9f0b48",
+      "description": "Neto LLC connects Neto Tech, Neto Digital and the Neto Group App. Explore our businesses, digital products and partnership opportunities.",
+      "h1": 1
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "title": "About Neto LLC | Our Businesses and Purpose",
+      "canonical": "https://netollc.com/about",
+      "og": "https://netollc.com/opengraph-image",
+      "description": "Meet Neto Tech, Neto Digital and the Neto Group App. Learn how Neto LLC connects software engineering, marketing and mobile products, and explore partnerships.",
+      "h1": 1
+    },
+    {
+      "path": "/ecosystem",
+      "status": 200,
+      "title": "Our Businesses and Products | Neto LLC",
+      "canonical": "https://netollc.com/ecosystem",
+      "og": "https://netollc.com/opengraph-image",
+      "description": "Explore Neto’s technology ecosystem, from engineering at Neto Tech to marketing at Neto Digital and mobile services in the Neto Group App.",
+      "h1": 1
+    },
+    {
+      "path": "/products",
+      "status": 200,
+      "title": "Digital Products | Neto LLC",
+      "canonical": "https://netollc.com/products",
+      "og": "https://netollc.com/opengraph-image",
+      "description": "Explore the Neto Group App for education, test booking and travel. Browse app screens, find services and download Neto for Android.",
+      "h1": 1
+    },
+    {
+      "path": "/work",
+      "status": 200,
+      "title": "Products, Platforms and Projects | Neto LLC",
+      "canonical": "https://netollc.com/work",
+      "og": "https://netollc.com/opengraph-image",
+      "description": "Explore the Neto Group App, the Neto Tech website and Neto Digital’s marketing platform. See each business’s work and find the right team for a project.",
+      "h1": 1
+    },
+    {
+      "path": "/work/neto-group-app",
+      "status": 200,
+      "title": "Neto Group App | Work at Neto LLC",
+      "canonical": "https://netollc.com/work/neto-group-app",
+      "og": "https://netollc.com/opengraph-image",
+      "description": "Explore universities, book a language test and plan travel from one mobile account.",
+      "h1": 1
+    },
+    {
+      "path": "/work/neto-tech",
+      "status": 200,
+      "title": "Neto Tech website | Work at Neto LLC",
+      "canonical": "https://netollc.com/work/neto-tech",
+      "og": "https://netollc.com/opengraph-image",
+      "description": "A guide to Neto Tech’s engineering work, from customer websites to the systems behind them.",
+      "h1": 1
+    },
+    {
+      "path": "/work/neto-digital",
+      "status": 200,
+      "title": "Neto Digital website | Work at Neto LLC",
+      "canonical": "https://netollc.com/work/neto-digital",
+      "og": "https://netollc.com/opengraph-image",
+      "description": "A look at how Neto Digital connects search, advertising and creative production.",
+      "h1": 1
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "title": "Start a Conversation | Neto LLC",
+      "canonical": "https://netollc.com/contact",
+      "og": "https://netollc.com/opengraph-image",
+      "description": "Contact Neto LLC about software, marketing, the Neto Group App or an international business partnership. Find the team that fits your inquiry.",
+      "h1": 1
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "title": "Website Privacy | Neto LLC",
+      "canonical": "https://netollc.com/privacy",
+      "og": "https://netollc.com/opengraph-image",
+      "description": "How the Neto LLC website handles contact inquiries and links to our connected businesses.",
+      "h1": 1
+    },
+    {
+      "path": "/legal",
+      "status": 200,
+      "title": "Website Information | Neto LLC",
+      "canonical": "https://netollc.com/legal",
+      "og": "https://netollc.com/opengraph-image",
+      "description": "Information about the Neto LLC corporate website, its content and connected services.",
+      "h1": 1
+    }
+  ],
+  "local": [
+    "/#main",
+    "/",
+    "/#home",
+    "/#about",
+    "/#ecosystem",
+    "/#products",
+    "/#work",
+    "/#contact",
+    "/work",
+    "/about",
+    "/#app-download",
+    "/#app-features",
+    "/products",
+    "/work/neto-group-app",
+    "/work/neto-tech",
+    "/work/neto-digital",
+    "/contact?interest=partnership#contact",
+    "/privacy",
+    "/legal",
+    "/about#main",
+    "/ecosystem#main",
+    "/products#main",
+    "/products#app-download",
+    "/products#app-features",
+    "/images/products/gallery/study.webp",
+    "/images/products/gallery/travel.webp",
+    "/images/products/gallery/rewards.webp",
+    "/images/products/gallery/profile.webp",
+    "/work#main",
+    "/work/neto-group-app#main",
+    "/contact?interest=app#contact",
+    "/work/neto-tech#main",
+    "/contact?interest=technology#contact",
+    "/work/neto-digital#main",
+    "/contact?interest=digital%20marketing#contact",
+    "/contact#main",
+    "/privacy#main",
+    "/contact",
+    "/legal#main"
+  ],
+  "errors": []
+}
