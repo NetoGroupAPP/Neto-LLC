@@ -1,0 +1,362 @@
+[
+  {
+    "phase": "before",
+    "mode": "mobile",
+    "medians": {
+      "performance": 90,
+      "LCP": 3711.861800000001,
+      "TBT": 21.5,
+      "CLS": 0,
+      "FCP": 1057.7417,
+      "bytes": 514380,
+      "images": 173028,
+      "scripts": 202338,
+      "fonts": 82837,
+      "styles": 25901,
+      "requests": 37,
+      "unusedJS": 30097,
+      "mainThread": 588.7199999999989
+    },
+    "tests": [
+      {
+        "scores": {
+          "performance": 85,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "version": "13.6.0",
+        "fetchTime": "2026-12-18T18:32:11.359Z",
+        "LCP": 3923.2251,
+        "TBT": 182.12914999999998,
+        "CLS": 0,
+        "FCP": 1057.7417,
+        "bytes": 496708,
+        "images": 155356,
+        "scripts": 202338,
+        "fonts": 82837,
+        "styles": 25901,
+        "requests": 36,
+        "lcpElement": "section#home > div.hero-universe > div.universe-art > img.universe-fallback",
+        "unusedJS": 29953,
+        "mainThread": 973.3480000000009
+      },
+      {
+        "scores": {
+          "performance": 90,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "version": "13.6.0",
+        "fetchTime": "2026-12-18T18:32:34.203Z",
+        "LCP": 3701.7549999999987,
+        "TBT": 19.5,
+        "CLS": 0,
+        "FCP": 1056.3775,
+        "bytes": 514380,
+        "images": 173028,
+        "scripts": 202338,
+        "fonts": 82837,
+        "styles": 25901,
+        "requests": 37,
+        "lcpElement": "section#home > div.hero-universe > div.universe-art > img.universe-fallback",
+        "unusedJS": 30097,
+        "mainThread": 588.7199999999989
+      },
+      {
+        "scores": {
+          "performance": 90,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "version": "13.6.0",
+        "fetchTime": "2026-12-18T18:32:55.440Z",
+        "LCP": 3711.861800000001,
+        "TBT": 21.5,
+        "CLS": 0,
+        "FCP": 1059.4309,
+        "bytes": 514380,
+        "images": 173028,
+        "scripts": 202338,
+        "fonts": 82837,
+        "styles": 25901,
+        "requests": 37,
+        "lcpElement": "section#home > div.hero-universe > div.universe-art > img.universe-fallback",
+        "unusedJS": 30097,
+        "mainThread": 575.7400000000001
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "mode": "desktop",
+    "medians": {
+      "performance": 100,
+      "LCP": 740.8972499999999,
+      "TBT": 0.5,
+      "CLS": 0,
+      "FCP": 287.1589,
+      "bytes": 1009972,
+      "images": 366504,
+      "scripts": 504454,
+      "fonts": 82837,
+      "styles": 25901,
+      "requests": 45,
+      "unusedJS": 147126,
+      "mainThread": 459.8689999999999
+    },
+    "tests": [
+      {
+        "scores": {
+          "performance": 91,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "version": "13.6.0",
+        "fetchTime": "2026-12-18T18:32:22.473Z",
+        "LCP": 851.5709999999999,
+        "TBT": 236.57150000000001,
+        "CLS": 0,
+        "FCP": 287.857,
+        "bytes": 1009972,
+        "images": 366504,
+        "scripts": 504454,
+        "fonts": 82837,
+        "styles": 25901,
+        "requests": 45,
+        "lcpElement": "section#home > div.hero-universe > div.universe-art > img.universe-fallback",
+        "unusedJS": 147126,
+        "mainThread": 716.8049999999956
+      },
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "version": "13.6.0",
+        "fetchTime": "2026-12-18T18:32:44.657Z",
+        "LCP": 737.3545,
+        "TBT": 0,
+        "CLS": 0,
+        "FCP": 285.7418,
+        "bytes": 1009972,
+        "images": 366504,
+        "scripts": 504454,
+        "fonts": 82837,
+        "styles": 25901,
+        "requests": 45,
+        "lcpElement": "section#home > div.hero-universe > div.universe-art > img.universe-fallback",
+        "unusedJS": 147126,
+        "mainThread": 429.39600000000564
+      },
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "version": "13.6.0",
+        "fetchTime": "2026-12-18T18:33:05.810Z",
+        "LCP": 740.8972499999999,
+        "TBT": 0.5,
+        "CLS": 0,
+        "FCP": 287.1589,
+        "bytes": 1009972,
+        "images": 366504,
+        "scripts": 504454,
+        "fonts": 82837,
+        "styles": 25901,
+        "requests": 45,
+        "lcpElement": "section#home > div.hero-universe > div.universe-art > img.universe-fallback",
+        "unusedJS": 147126,
+        "mainThread": 459.8689999999999
+      }
+    ]
+  },
+  {
+    "phase": "after",
+    "mode": "mobile",
+    "medians": {
+      "performance": 92,
+      "LCP": 3406.44485,
+      "TBT": 22.5,
+      "CLS": 0.0001932638585080773,
+      "FCP": 1055.3049,
+      "bytes": 430913,
+      "images": 128193,
+      "scripts": 182964,
+      "fonts": 73934,
+      "styles": 22132,
+      "requests": 31,
+      "unusedJS": 30262,
+      "mainThread": 685.8239999999968
+    },
+    "tests": [
+      {
+        "scores": {
+          "performance": 92,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "version": "13.6.0",
+        "fetchTime": "2026-12-18T18:45:32.716Z",
+        "LCP": 3410.95735,
+        "TBT": 26.5,
+        "CLS": 0.0001932638585080773,
+        "FCP": 1055.3049,
+        "bytes": 430913,
+        "images": 128193,
+        "scripts": 182964,
+        "fonts": 73934,
+        "styles": 22132,
+        "requests": 31,
+        "lcpElement": "section#home > div.hero-universe > div.universe-art > img.universe-fallback",
+        "unusedJS": 30262,
+        "mainThread": 882.9039999999973
+      },
+      {
+        "scores": {
+          "performance": 92,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "version": "13.6.0",
+        "fetchTime": "2026-12-18T18:45:54.537Z",
+        "LCP": 3406.44485,
+        "TBT": 22.5,
+        "CLS": 0.0001932638585080773,
+        "FCP": 1057.6299,
+        "bytes": 430913,
+        "images": 128193,
+        "scripts": 182964,
+        "fonts": 73934,
+        "styles": 22132,
+        "requests": 31,
+        "lcpElement": "section#home > div.hero-universe > div.universe-art > img.universe-fallback",
+        "unusedJS": 30262,
+        "mainThread": 628.3879999999994
+      },
+      {
+        "scores": {
+          "performance": 92,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "version": "13.6.0",
+        "fetchTime": "2026-12-18T18:46:15.554Z",
+        "LCP": 3396.7192999999997,
+        "TBT": 19.5,
+        "CLS": 0.0001932638585080773,
+        "FCP": 1055.1462,
+        "bytes": 430913,
+        "images": 128193,
+        "scripts": 182964,
+        "fonts": 73934,
+        "styles": 22132,
+        "requests": 31,
+        "lcpElement": "section#home > div.hero-universe > div.universe-art > img.universe-fallback",
+        "unusedJS": 30330,
+        "mainThread": 685.8239999999968
+      }
+    ]
+  },
+  {
+    "phase": "after",
+    "mode": "desktop",
+    "medians": {
+      "performance": 100,
+      "LCP": 716.9234000000001,
+      "TBT": 0,
+      "CLS": 0.001858251977351662,
+      "FCP": 287.4617,
+      "bytes": 966978,
+      "images": 361908,
+      "scripts": 485314,
+      "fonts": 73934,
+      "styles": 22132,
+      "requests": 39,
+      "unusedJS": 147200,
+      "mainThread": 424.5160000000007
+    },
+    "tests": [
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "version": "13.6.0",
+        "fetchTime": "2026-12-18T18:45:43.089Z",
+        "LCP": 718.4542000000001,
+        "TBT": 3.5,
+        "CLS": 0.001858251977351662,
+        "FCP": 287.7271,
+        "bytes": 966978,
+        "images": 361908,
+        "scripts": 485314,
+        "fonts": 73934,
+        "styles": 22132,
+        "requests": 39,
+        "lcpElement": "section#home > div.hero-universe > div.universe-art > img.universe-fallback",
+        "unusedJS": 147200,
+        "mainThread": 458.67700000000053
+      },
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "version": "13.6.0",
+        "fetchTime": "2026-12-18T18:46:04.943Z",
+        "LCP": 713.9015999999999,
+        "TBT": 0,
+        "CLS": 0.001858251977351662,
+        "FCP": 286.9508,
+        "bytes": 966978,
+        "images": 361908,
+        "scripts": 485314,
+        "fonts": 73934,
+        "styles": 22132,
+        "requests": 39,
+        "lcpElement": "section#home > div.hero-universe > div.universe-art > img.universe-fallback",
+        "unusedJS": 147200,
+        "mainThread": 424.5160000000007
+      },
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "version": "13.6.0",
+        "fetchTime": "2026-12-18T18:46:25.895Z",
+        "LCP": 716.9234000000001,
+        "TBT": 0,
+        "CLS": 0,
+        "FCP": 287.4617,
+        "bytes": 966978,
+        "images": 361908,
+        "scripts": 485314,
+        "fonts": 73934,
+        "styles": 22132,
+        "requests": 39,
+        "lcpElement": "section#home > div.hero-universe > div.universe-art > img.universe-fallback",
+        "unusedJS": 147200,
+        "mainThread": 373.71800000000206
+      }
+    ]
+  }
+]

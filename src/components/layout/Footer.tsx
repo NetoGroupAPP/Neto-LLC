@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="footer">
       <div className="container footer-top">
         <div className="footer-intro">
-          <Link href="/" aria-label="Neto LLC home">
+          <Link href="/">
             <Brand />
           </Link>
           <p>

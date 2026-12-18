@@ -1,0 +1,261 @@
+[
+  {
+    "file": "images/atmosphere/future-horizon.webp",
+    "format": "webp",
+    "width": 1904,
+    "height": 816,
+    "bytes": 27610
+  },
+  {
+    "file": "images/atmosphere/orbits.svg",
+    "format": "svg",
+    "width": 1600,
+    "height": 700,
+    "bytes": 658
+  },
+  {
+    "file": "images/atmosphere/shared-vision.webp",
+    "format": "webp",
+    "width": 1664,
+    "height": 936,
+    "bytes": 70664
+  },
+  {
+    "file": "images/atmosphere/stars.svg",
+    "format": "svg",
+    "width": 580,
+    "height": 471,
+    "bytes": 812
+  },
+  {
+    "file": "images/brand/digital-logo.webp",
+    "format": "webp",
+    "width": 725,
+    "height": 725,
+    "bytes": 11206
+  },
+  {
+    "file": "images/brand/group-logo.svg",
+    "format": "svg",
+    "width": 235,
+    "height": 115,
+    "bytes": 8131
+  },
+  {
+    "file": "images/brand/tech-logo.png",
+    "format": "png",
+    "width": 720,
+    "height": 191,
+    "bytes": 134377
+  },
+  {
+    "file": "images/capabilities/artificial-intelligence.webp",
+    "format": "webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 53502
+  },
+  {
+    "file": "images/capabilities/connected-services.webp",
+    "format": "webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 49978
+  },
+  {
+    "file": "images/capabilities/creative-production.webp",
+    "format": "webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 50176
+  },
+  {
+    "file": "images/capabilities/digital-growth.webp",
+    "format": "webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 48180
+  },
+  {
+    "file": "images/capabilities/mobile-products.webp",
+    "format": "webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 28660
+  },
+  {
+    "file": "images/capabilities/software-engineering.webp",
+    "format": "webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 34442
+  },
+  {
+    "file": "images/planets/neto-app-world.webp",
+    "format": "webp",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 175332
+  },
+  {
+    "file": "images/planets/neto-core.webp",
+    "format": "webp",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 239054
+  },
+  {
+    "file": "images/planets/neto-digital-world.webp",
+    "format": "webp",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 189014
+  },
+  {
+    "file": "images/planets/neto-tech-world.webp",
+    "format": "webp",
+    "width": 1200,
+    "height": 1200,
+    "bytes": 249404
+  },
+  {
+    "file": "images/products/app-home.webp",
+    "format": "webp",
+    "width": 516,
+    "height": 1024,
+    "bytes": 30138
+  },
+  {
+    "file": "images/products/app-profile.webp",
+    "format": "webp",
+    "width": 1024,
+    "height": 896,
+    "bytes": 56598
+  },
+  {
+    "file": "images/products/app-rewards.webp",
+    "format": "webp",
+    "width": 1024,
+    "height": 896,
+    "bytes": 77248
+  },
+  {
+    "file": "images/products/app-study.webp",
+    "format": "webp",
+    "width": 1024,
+    "height": 896,
+    "bytes": 70830
+  },
+  {
+    "file": "images/products/app-travel.webp",
+    "format": "webp",
+    "width": 1024,
+    "height": 655,
+    "bytes": 55738
+  },
+  {
+    "file": "images/products/google-play.png",
+    "format": "png",
+    "width": 646,
+    "height": 250,
+    "bytes": 4904
+  },
+  {
+    "file": "images/projects/neto-digital-services.webp",
+    "format": "webp",
+    "width": 1320,
+    "height": 830,
+    "bytes": 59098
+  },
+  {
+    "file": "images/projects/neto-digital.webp",
+    "format": "webp",
+    "width": 1200,
+    "height": 833,
+    "bytes": 33338
+  },
+  {
+    "file": "images/projects/neto-tech.webp",
+    "format": "webp",
+    "width": 1200,
+    "height": 833,
+    "bytes": 31346
+  },
+  {
+    "file": "images/universe/digital-cinematic.webp",
+    "format": "webp",
+    "width": 1020,
+    "height": 765,
+    "bytes": 150718
+  },
+  {
+    "file": "images/universe/neto-universe.webp",
+    "format": "webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 68908
+  },
+  {
+    "file": "images/universe/overview-cinematic.webp",
+    "format": "webp",
+    "width": 1020,
+    "height": 767,
+    "bytes": 182798
+  },
+  {
+    "file": "images/universe/platform-cinematic.webp",
+    "format": "webp",
+    "width": 1020,
+    "height": 765,
+    "bytes": 174380
+  },
+  {
+    "file": "images/universe/social-universe.png",
+    "format": "png",
+    "width": 1200,
+    "height": 675,
+    "bytes": 189789
+  },
+  {
+    "file": "images/universe/technology-cinematic.webp",
+    "format": "webp",
+    "width": 1020,
+    "height": 765,
+    "bytes": 173454
+  },
+  {
+    "file": "images/universe/universe-cinematic.webp",
+    "format": "webp",
+    "width": 1530,
+    "height": 1188,
+    "bytes": 136672
+  },
+  {
+    "file": "images/products/gallery/profile.webp",
+    "format": "webp",
+    "width": 1600,
+    "height": 1400,
+    "bytes": 134366
+  },
+  {
+    "file": "images/products/gallery/rewards.webp",
+    "format": "webp",
+    "width": 1600,
+    "height": 1400,
+    "bytes": 114608
+  },
+  {
+    "file": "images/products/gallery/study.webp",
+    "format": "webp",
+    "width": 1600,
+    "height": 1400,
+    "bytes": 123648
+  },
+  {
+    "file": "images/products/gallery/travel.webp",
+    "format": "webp",
+    "width": 2000,
+    "height": 1280,
+    "bytes": 119346
+  }
+]

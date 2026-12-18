@@ -69,6 +69,21 @@ test.describe("contact handler with local development limiter and mocked email t
       ).status,
     ).toBe(400);
   });
+  test("expired timestamps and oversized streams are rejected", async () => {
+    const expired = await POST(
+      request({ ...valid, startedAt: Date.now() - 86400001 }, "expired"),
+    );
+    expect(expired.status).toBe(400);
+    const oversized = request(
+      { ...valid, message: "x".repeat(20001) },
+      "stream",
+    );
+    oversized.headers.delete("content-length");
+    expect((await POST(oversized)).status).toBe(413);
+    const badType = request(valid, "content");
+    badType.headers.set("content-type", "application/jsonp");
+    expect((await POST(badType)).status).toBe(415);
+  });
   test("missing delivery credentials returns unavailable, never success", async () => {
     const response = await POST(request(valid, "missing-credentials"));
     expect(response.status).toBe(503);

@@ -293,6 +293,7 @@ export function AppShowcase({ home = false }: { home?: boolean }) {
   return (
     <section className="product-section" id="products">
       <ProductIntro home={home} />
+      {!home && <h2 className="sr-only">App features</h2>}
       <FeatureStage home={home} />
       {!home && (
         <>

@@ -152,7 +152,12 @@ export function Ecosystem() {
               }}
             >
               <span className="world-thumbnail" aria-hidden>
-                <Image alt="" src={posters[v.id]} sizes="100px" />
+                <Image
+                  alt=""
+                  src={posters[v.id]}
+                  sizes="(max-width:740px) 59px, 87px"
+                  fetchPriority="low"
+                />
               </span>
               <span>
                 {v.name}

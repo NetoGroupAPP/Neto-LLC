@@ -165,6 +165,11 @@
   color: #b3b8bb;
   font-size: 14px;
 }
+.work-trail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
 .work-trail a:hover,
 .work-next section a:hover {
   color: var(--tint);

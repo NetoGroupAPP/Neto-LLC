@@ -34,6 +34,16 @@ export function Navbar() {
   }, [pathname]);
   useEffect(() => {
     if (!open) return;
+    const desktop = matchMedia("(min-width: 801px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) {
+        setOpen(false);
+        document
+          .querySelector<HTMLElement>(".desktop-nav a")
+          ?.focus({ preventScroll: true });
+      }
+    };
+    desktop.addEventListener("change", closeOnDesktop);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const links = panel.current?.querySelectorAll<HTMLElement>("a,button");
@@ -57,6 +67,7 @@ export function Navbar() {
     };
     document.addEventListener("keydown", key);
     return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
       document.body.style.overflow = previous;
       document.removeEventListener("keydown", key);
     };
@@ -65,7 +76,7 @@ export function Navbar() {
   return (
     <>
       <header className={`navbar ${scrolled ? "is-scrolled" : ""}`}>
-        <Link href="/" className="brand-link" aria-label="Neto LLC home">
+        <Link href="/" className="brand-link">
           <Brand />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">

@@ -1,33 +1,22 @@
-# Release requirements
+# Production release checklist
 
-The application runs locally. These are concrete remaining launch requirements, not implemented live integrations.
+See the [4.2.0 evidence](../artifacts/4.2.0/RESULTS.md) for the local release candidate. Repeat these checks for the exact revision being released.
 
-## Required to enable inquiries
+## Before publication
 
-- Resend API key, verified sender domain/address and destination mailbox.
-- Upstash Redis URL/token and random IP-hash salt.
-- Exact public `SITE_URL`, trusted host/proxy forwarded-IP configuration and a controlled live delivery check.
-- Parent privacy review covering contact data, Resend and Upstash processing/retention. Review the existing `/privacy` and `/legal` pages and supply any required terms.
+- [ ] Record the approved SHA and a tested previous revision for manual recovery. Confirm Node 22.19+ within the 22 line on the build host and server.
+- [ ] Run `npm ci` on a fresh checkout, both npm audits, lint, build, type checking and Playwright. Verify the production build with the local development server stopped.
+- [ ] Review [screenshots](../artifacts/4.2.0/index.html), small screens, physical iOS and Android, keyboard, screen reader, zoom, reduced motion and WebGL fallback. Review mobile LCP against the release budget.
+- [ ] Obtain signoff on parent branding, venture marks, media permissions, public identity, privacy and website information. Keep unapproved entities, addresses, client work, leadership, statistics and iOS downloads hidden. Reconfirm that product screenshots and store links are current.
 
-## Required business signoff
+## Before accepting inquiries
 
-- Approve the proposed typographic parent brand, colors and orbital identity or supply official parent artwork.
-- Confirm the registered name, jurisdiction, relationships and any public identifiers separately. The site uses the existing Neto LLC brand.
-- Confirm the official marketing product screenshots remain current. Dedicated visa/test/flight/hotel screens are still needed for individual screen-level storytelling.
-- Confirm ownership/permission for all supplied company media.
+- [ ] Verify the exact origin, durable quota store, private salt, sender and recipient using the [server variable list](../README.md#contact-delivery-configuration). Never commit environment files. Keep an independent protected backup.
+- [ ] Verify that the origin only accepts trusted proxy traffic and the proxy overwrites forwarded client addresses. Check service outages return errors, including Redis timeout.
+- [ ] With authorization, verify a controlled message at the destination, reply address, spam handling and rate limiting. API acceptance alone does not establish receipt.
 
-## Optional content currently hidden
+## At release
 
-App Store badge, leadership, client case studies, testimonials, parent phone/email/social links, careers and insights. Google Play is verified and linked. Add only real content with approval. The work route includes three first-party profiles. See the [project review](../artifacts/4.1.6/RESULTS.md) for outstanding approvals.
-
-## Deployment checks
-
-1. Configure a Node-capable Next.js host, production environment variables, DNS and TLS.
-2. Set apex/www redirect and canonical host. Restrict staging indexing and protect preview environments.
-3. Run production build, lint, types and automated browser tests.
-4. Test with JavaScript disabled for primary narrative readability and with WebGL unavailable for HTML planet controls.
-5. Verify contact delivery and failure responses on the live domain; verify proxy/IP rate limiting across workers.
-6. Remeasure mobile LCP/CLS and real-user INP after CDN deployment. Lighthouse TBT is a lab proxy, not measured INP.
-7. Review mobile Safari and physical Android/iOS devices. Chromium automation does not establish cross-browser/device certification.
-
-No deployment, DNS changes or live messages were made during implementation.
+- [ ] Review [PM2 deployment and rollback](DEPLOYMENT.md). Verify the fingerprint, deployed SHA, private environment, build result and PM2 process. Check the application through loopback and public HTTPS.
+- [ ] Check redirects, certificates, security headers, image and JavaScript responses, sitemap, robots, canonical URLs and social preview on the live domain. Inspect logs for errors without copying sensitive data.
+- [ ] Monitor errors and delivery health. Remeasure LCP, CLS and INP with representative traffic if available. If checks fail, recover the recorded known-good revision and repeat the health checks.

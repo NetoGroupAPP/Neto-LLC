@@ -123,7 +123,7 @@ for (const width of [390, 768, 1920]) {
     ]) {
       await page.goto(`${route}?visual=static`);
       const result = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();
       expect(result.violations, route).toEqual([]);
       expect(

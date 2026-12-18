@@ -1,0 +1,35 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "dpr": 1,
+    "bad": [],
+    "skip": [
+      "skip-link",
+      "3px"
+    ],
+    "next": [
+      "button button-primary",
+      "2px"
+    ]
+  },
+  {
+    "width": 720,
+    "height": 450,
+    "dpr": 2,
+    "bad": [],
+    "skip": [
+      "skip-link",
+      "3px"
+    ],
+    "next": [
+      "button button-primary",
+      "2px"
+    ]
+  },
+  {
+    "status": 404,
+    "robots": "noindex",
+    "title": "A little off course."
+  }
+]

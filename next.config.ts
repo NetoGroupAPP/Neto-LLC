@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+const production = process.env.NODE_ENV === "production";
 const config: NextConfig = {
   poweredByHeader: false,
   async redirects() {
@@ -16,6 +17,9 @@ const config: NextConfig = {
       {
         source: "/(.*)",
         headers: [
+          ...(production
+            ? [{ key: "Strict-Transport-Security", value: "max-age=86400" }]
+            : []),
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "DENY" },
@@ -25,8 +29,7 @@ const config: NextConfig = {
           },
           {
             key: "Content-Security-Policy",
-            value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'self'; base-uri 'self'",
+            value: `default-src 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'${production ? "" : " 'unsafe-eval'"}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'self'; base-uri 'self'`,
           },
         ],
       },

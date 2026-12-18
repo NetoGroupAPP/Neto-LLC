@@ -28,7 +28,7 @@ export function Hero() {
           <a className="button button-primary" href="#ecosystem">
             Explore our universe <ArrowUpRight size={18} />
           </a>
-          <Link className="button button-text" href="/work">
+          <Link className="button button-text" href="/work" prefetch={false}>
             Discover our work <ArrowUpRight size={17} />
           </Link>
         </div>
@@ -46,7 +46,9 @@ export function Hero() {
             </button>
           ))}
         </div>
-        <span className="hero-edition">BUILT IN NEPAL. THINKING GLOBALLY.</span>
+        <span className="hero-edition">
+          TECHNOLOGY. MARKETING. MOBILE PRODUCTS.
+        </span>
       </div>
     </section>
   );

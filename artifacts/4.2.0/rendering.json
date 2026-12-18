@@ -1,0 +1,73 @@
+[
+  {
+    "stage": "hero",
+    "hero": 160,
+    "journey": 0,
+    "canvas": [
+      [
+        1231,
+        821
+      ]
+    ]
+  },
+  {
+    "stage": "journey",
+    "hero": 0,
+    "journey": 160,
+    "canvas": [
+      [
+        984,
+        657
+      ],
+      [
+        1044,
+        696
+      ]
+    ]
+  },
+  {
+    "stage": "simulated hidden",
+    "hero": 0,
+    "journey": 0,
+    "canvas": [
+      [
+        984,
+        657
+      ],
+      [
+        1044,
+        696
+      ]
+    ]
+  },
+  {
+    "stage": "visible again",
+    "hero": 0,
+    "journey": 152,
+    "canvas": [
+      [
+        984,
+        657
+      ],
+      [
+        1044,
+        696
+      ]
+    ]
+  },
+  {
+    "stage": "contact",
+    "hero": 0,
+    "journey": 0,
+    "canvas": [
+      [
+        984,
+        657
+      ],
+      [
+        898,
+        599
+      ]
+    ]
+  }
+]

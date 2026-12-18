@@ -1,6 +1,7 @@
 "use client";
+import { maxFormAge } from "@/lib/contactTiming";
 import { ventures } from "@/data/ventures";
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   ArrowUpRight,
   LoaderCircle,
@@ -19,54 +20,86 @@ export function Contact({
   const [notice, setNotice] = useState("");
   const started = useRef(0);
   const form = useRef<HTMLFormElement>(null);
+  const busy = useRef(false);
+  // Measure actual elapsed time, including for keyboard and autofill submissions.
+  function startIfNeeded() {
+    const now = Date.now();
+    if (
+      !started.current ||
+      now < started.current ||
+      now - started.current > maxFormAge
+    ) {
+      started.current = now;
+      return true;
+    }
+    return false;
+  }
+  useEffect(() => {
+    startIfNeeded();
+  }, []);
   async function submit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "loading") return;
-    const data = Object.fromEntries(new FormData(e.currentTarget));
-    const { contactSchema } = await import("@/lib/validation");
-    const parsed = contactSchema.safeParse({
-      ...data,
-      startedAt: started.current || Date.now() - 5000,
-    });
-    if (!parsed.success) {
-      const next: Record<string, string> = {};
-      parsed.error.issues.forEach((i) => {
-        next[String(i.path[0])] = i.message;
-      });
-      setErrors(next);
-      form.current
-        ?.querySelector<HTMLElement>(
-          `[name="${String(parsed.error.issues[0].path[0])}"]`,
-        )
-        ?.focus();
+    if (busy.current) return;
+    if (startIfNeeded()) {
+      setStatus("error");
+      setNotice(
+        "Your session was refreshed. Please review your message and try again in a few seconds.",
+      );
       return;
     }
-    setErrors({});
+    busy.current = true;
     setStatus("loading");
     try {
+      const data = Object.fromEntries(new FormData(e.currentTarget));
+      const { contactSchema } = await import("@/lib/validation");
+      const parsed = contactSchema.safeParse({
+        ...data,
+        startedAt: started.current,
+      });
+      if (!parsed.success) {
+        const next: Record<string, string> = {};
+        parsed.error.issues.forEach((i) => {
+          next[String(i.path[0])] = i.message;
+        });
+        setErrors(next);
+        setStatus("error");
+        setNotice("Please correct the highlighted fields.");
+        form.current
+          ?.querySelector<HTMLElement>(
+            `[name="${String(parsed.error.issues[0].path[0])}"]`,
+          )
+          ?.focus();
+        return;
+      }
+      setErrors({});
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),
       });
       const result = await response.json();
-      if (!response.ok)
-        throw new Error(
-          result.error || "Your message could not be sent. Please try again.",
+      if (!response.ok || result?.success !== true) {
+        setStatus("error");
+        setNotice(
+          !response.ok && typeof result?.error === "string"
+            ? result.error
+            : "Delivery could not be confirmed. Please try again.",
         );
+        return;
+      }
       setStatus("success");
       setNotice(
         "Your message has been delivered. Thank you for starting a conversation.",
       );
       form.current?.reset();
       started.current = Date.now();
-    } catch (error) {
+    } catch {
       setStatus("error");
       setNotice(
-        error instanceof Error
-          ? error.message
-          : "Connection interrupted. Please try again.",
+        "Delivery could not be confirmed. Please check your connection and try again.",
       );
+    } finally {
+      busy.current = false;
     }
   }
   const field = (
@@ -94,7 +127,15 @@ export function Contact({
                 ? "tel"
                 : "email"
         }
-        maxLength={name === "email" ? 254 : name === "phone" ? 30 : 160}
+        maxLength={
+          name === "email"
+            ? 254
+            : name === "phone"
+              ? 30
+              : name === "name"
+                ? 100
+                : 160
+        }
         aria-invalid={!!errors[name]}
         aria-describedby={errors[name] ? `${name}-error` : undefined}
         placeholder={
@@ -160,9 +201,6 @@ export function Contact({
           method="post"
           action="/api/contact"
           onSubmit={submit}
-          onFocus={() => {
-            if (!started.current) started.current = Date.now();
-          }}
           noValidate
           className="contact-form"
         >

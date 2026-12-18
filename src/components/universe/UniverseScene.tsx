@@ -203,7 +203,11 @@ function Planet({
           if (path) onSelect?.(path.id);
         }}
       >
-        <sphereGeometry args={[radius, 112, 80]} />
+        {/* Small orbiting worlds never fill the hero. Keep the high-resolution
+            silhouette for the core and all close-up camera flights. */}
+        <sphereGeometry
+          args={path && !ecosystem ? [radius, 64, 48] : [radius, 112, 80]}
+        />
         <shaderMaterial
           ref={material}
           vertexShader={vertex}
@@ -228,6 +232,14 @@ function Worlds({
 }) {
   const system = useRef<Group>(null);
   const ready = useRef(false);
+  const pending = useRef(0);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(pending.current);
+      ready.current = false;
+    },
+    [],
+  );
   const flight = useMemo(() => new JourneyCamera(), []);
 
   useFrame(({ pointer, camera, size }, delta) => {
@@ -250,7 +262,7 @@ function Worlds({
     }
     if (!ready.current) {
       ready.current = true;
-      requestAnimationFrame(onReady);
+      pending.current = requestAnimationFrame(onReady);
     }
   }, -1);
   return (
@@ -300,8 +312,8 @@ export default function UniverseScene({
   onFailure: () => void;
 }) {
   const root = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(true);
-  const [pageVisible, setPageVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
+  const [pageVisible, setPageVisible] = useState(() => !document.hidden);
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([e]) => setVisible(e.isIntersecting),

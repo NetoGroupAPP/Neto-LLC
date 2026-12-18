@@ -12,6 +12,6 @@ export default defineConfig({
   webServer: {
     command: "SITE_URL=http://localhost:3000 npm run start",
     url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
   },
 });

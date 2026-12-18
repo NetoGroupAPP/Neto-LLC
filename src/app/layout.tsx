@@ -2,12 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, IBM_Plex_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { MotionProvider } from "@/components/animation/MotionProvider";
 import { Experience } from "@/components/animation/Experience";
 import { company } from "@/data/company";
 import { pageMetadata } from "@/lib/metadata";
 import "./globals.css";
 const heading = Space_Grotesk({
+  weight: "600",
+  preload: false,
   subsets: ["latin"],
   variable: "--font-heading",
   display: "swap",
@@ -18,6 +19,7 @@ const body = Inter({
   display: "swap",
 });
 const mono = IBM_Plex_Mono({
+  preload: false,
   weight: ["400"],
   subsets: ["latin"],
   variable: "--font-mono",
@@ -49,7 +51,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Navbar />
-        <MotionProvider>{children}</MotionProvider>
+        {children}
         <Footer />
         <Experience />
         <script

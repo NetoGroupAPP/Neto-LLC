@@ -1,4 +1,24 @@
-# Verification results
+# Verification
+
+## Current release
+
+[4.2.0 production QA](../artifacts/4.2.0/RESULTS.md) contains the current measurements, browser and accessibility results, risks and links to the raw summaries. Use the [local instructions](../README.md#verify) to run the build and Playwright. The tests require an unused port 3000 and an environment without service credentials.
+
+For a repeatable Lighthouse comparison, start a production build with `SITE_URL=http://localhost:3140 npm start -- -p 3140`. Use a second terminal for measurements.
+
+```sh
+source ~/.nvm/nvm.sh && nvm use 22
+export CHROME_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+mkdir -p test-results/lighthouse
+for i in 1 2 3; do
+  npx lighthouse http://localhost:3140/ --chrome-flags="--headless --no-first-run" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="test-results/lighthouse/mobile-$i.json"
+  npx lighthouse http://localhost:3140/ --preset=desktop --chrome-flags="--headless --no-first-run" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="test-results/lighthouse/desktop-$i.json"
+done
+```
+
+The recorded comparison held Lighthouse at 13.6.0 using the original local CLI for both builds. The security update now resolves Lighthouse 13.9.0. Record tool versions, compare medians within a version and run with no competing tests. Lab data cannot establish real-user INP or field percentiles.
+
+## Archived December 4 baseline
 
 Tested locally on 4 December 2026 using Node 24.18, npm 11.16, Next 16.5, and Playwright Chromium 159 against a production build.
 

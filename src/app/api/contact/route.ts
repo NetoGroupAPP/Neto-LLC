@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
 import { createHash, randomUUID } from "node:crypto";
+import { maxFormAge } from "@/lib/contactTiming";
 import { contactSchema } from "@/lib/validation";
 export const runtime = "nodejs";
 const localLimits = new Map<string, { count: number; reset: number }>();
@@ -20,7 +21,9 @@ const limiter = redis
       analytics: false,
     })
   : null;
-function reply(error: string, status: number) {
+function reply(error: string, status: number, reason?: string) {
+  // Retain a useful operational signal without recording payloads or provider errors.
+  if (status >= 500) console.error("contact_unavailable", { status, reason });
   return NextResponse.json(
     { error },
     { status, headers: { "Cache-Control": "no-store" } },
@@ -41,26 +44,35 @@ export async function POST(request: NextRequest) {
       "This request could not be verified. Please reload the website.",
       403,
     );
-  if (!request.headers.get("content-type")?.includes("application/json"))
+  if (
+    request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !==
+    "application/json"
+  )
     return reply("Please send a valid form.", 415);
   if (Number(request.headers.get("content-length") || 0) > 20000)
     return reply("Your message is too long.", 413);
   // Production requires durable rate limits across workers. Only trust forwarded IPs behind a host that overwrites them.
-  if (!limiter && !dev)
+  if (!dev && (!limiter || !process.env.RATE_LIMIT_SALT?.trim()))
     return reply(
       "Contact is temporarily unavailable. Please explore our venture websites to reach the relevant team.",
       503,
+      "rate_configuration",
     );
   const ip =
-    request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "unknown";
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const key = createHash("sha256")
     .update(ip + (process.env.RATE_LIMIT_SALT || "local-development"))
     .digest("hex");
   try {
     if (limiter) {
       const result = await limiter.limit(key);
+      // Upstash can return success on timeout. No quota decision means no send.
+      if (result.reason === "timeout")
+        return reply(
+          "Contact is temporarily unavailable. Please try again later.",
+          503,
+          "rate_timeout",
+        );
       if (!result.success)
         return reply("Too many messages. Please try again in 10 minutes.", 429);
     } else {
@@ -77,6 +89,7 @@ export async function POST(request: NextRequest) {
     return reply(
       "Contact is temporarily unavailable. Please try again later.",
       503,
+      "rate_provider",
     );
   }
   let body: unknown;
@@ -102,13 +115,14 @@ export async function POST(request: NextRequest) {
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) return reply(parsed.error.issues[0].message, 400);
   const data = parsed.data;
-  if (
-    data.website ||
-    Date.now() - data.startedAt < 2500 ||
-    data.startedAt > Date.now() ||
-    Date.now() - data.startedAt > 86400000
-  )
+  const age = Date.now() - data.startedAt;
+  if (data.website || age < 0 || age > maxFormAge)
     return reply("Please reload the page and complete the form again.", 400);
+  if (age < 2500)
+    return reply(
+      "Please review your message and try again in a few seconds.",
+      400,
+    );
   if (
     !process.env.RESEND_API_KEY ||
     !process.env.CONTACT_FROM_EMAIL ||
@@ -117,6 +131,7 @@ export async function POST(request: NextRequest) {
     return reply(
       "Contact delivery is not available yet. Please reach the relevant team through our venture websites below.",
       503,
+      "delivery_configuration",
     );
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -139,12 +154,14 @@ export async function POST(request: NextRequest) {
       return reply(
         "Your message could not be delivered. Please try again later.",
         502,
+        "provider_rejected",
       );
     const result = await response.json();
-    if (!result.id)
+    if (typeof result?.id !== "string" || !result.id.trim())
       return reply(
         "Delivery could not be confirmed. Please try again later.",
         502,
+        "missing_confirmation",
       );
     return NextResponse.json(
       { success: true },
@@ -154,6 +171,7 @@ export async function POST(request: NextRequest) {
     return reply(
       "Delivery is taking longer than expected. Please try again later.",
       502,
+      "provider_unavailable",
     );
   }
 }

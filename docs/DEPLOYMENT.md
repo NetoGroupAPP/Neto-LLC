@@ -27,11 +27,11 @@ cd "$HOME/netollc.com"
 npm install -g pm2
 ```
 
-The destination must be a Git checkout. If it already contains the older `current/releases/shared` deployment layout, clone into a new directory first and switch directories during a maintenance window; do not clone over the existing files. Use the `.env` committed to the repository; deployment pulls it with the application code.
+The destination must be a Git checkout. If it already contains the older `current/releases/shared` deployment layout, clone into a new directory first and switch directories during a maintenance window; do not clone over the existing files. Keep the server environment outside Git. Verify that a pull or rollback preserves it.
 
 For a private repository, configure the server's own read access to GitHub. The Actions SSH key only grants access to the server. Keep the checkout on `master` without local source changes so `git pull --ff-only` can succeed.
 
-Set `SITE_URL=https://netollc.com` and the required delivery settings in the repository `.env`. Environment files are allowed in Git as requested and are pulled onto the server. Anyone with repository access can read committed values. The workflow does not create environment files. An existing `.env.production` takes precedence over `.env` for matching keys. If using nvm, install Node 22 and PM2 under that Node version before the first deployment.
+Supply `SITE_URL` and the delivery variables listed in [the README](../README.md) through a server-managed environment or a protected, untracked `.env.production.local`. Restrict read access to the service account. Check for stale inherited PM2 variables and verify presence without printing values. The workflow does not provision or back up secrets. Use Node 22.19 or newer within the Node 22 line and install PM2 under that runtime.
 
 Push the workflow to `master` or run it manually. PM2 uses `ecosystem.config.cjs`: process `netollc-web`, listening on `127.0.0.1:3745`. Keep the Nginx upstream on port 3745.
 
@@ -92,4 +92,12 @@ curl -I https://netollc.com
 curl -I https://www.netollc.com
 ```
 
-Snap schedules renewal automatically. If using another existing Certbot installation, retain and check its renewal timer/cron setup. Keep port 80 reachable for nginx-plugin renewal. Set `SITE_URL=https://netollc.com` in ~/netollc.com/.env and restart the PM2 application after changing that file. These commands/configs have not been executed or validated against your actual Nginx installation/certificates from this workspace.
+Snap schedules renewal automatically. If using another existing Certbot installation, retain and check its renewal timer/cron setup. Keep port 80 reachable for nginx-plugin renewal. Verify the exact public origin in the protected runtime environment and reload PM2 after changes. These commands/configs have not been executed or validated against your actual Nginx installation/certificates from this workspace.
+
+## Operator checks and recovery
+
+The workflow uses the tip of master at pull time. Compare the deployed Git SHA with the verified revision. The remote script stops on command errors, but a successful PM2 reload alone does not verify that the app serves requests. Confirm Node 22.19+ on the server, especially when NVM is absent. The optional runtime variables `NETO_APP_DIR` and `NETO_DEPLOY_PORT` select the PM2 working directory and port.
+
+After an authorized release, check PM2 status and make read-only requests for the homepage, a published project, the sitemap and the social image on loopback and public HTTPS. Verify that image and chunk URLs referenced by a fresh page resolve, and that HTTP and www redirect to the apex HTTPS URL. Do not probe health by sending contact mail.
+
+If the new release is unhealthy, pause further deployments. Restore the previously recorded good revision via the approved Git recovery process. Reinstall from its lockfile, rebuild, reload the same PM2 application with the preserved server environment and repeat the HTTP checks. The current workflow has no automatic health gate or rollback. Avoid publishing a new revision until recovery is verified.

@@ -1,4 +1,7 @@
 import { z } from "zod";
+// Avoid Zod’s dynamic code probe under the production script policy.
+if (typeof window !== "undefined") z.config({ jitless: true });
+
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(100),
   email: z.email("Please enter a valid email address.").max(254),

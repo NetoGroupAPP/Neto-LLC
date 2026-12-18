@@ -1,6 +1,10 @@
-# The Intelligent Universe · Asset manifest · 4.1.6
+# The Intelligent Universe · Asset manifest · 4.2.0
 
 All image paths are relative to `public/images/`. Dimensions are in pixels. File sizes measure the local masters in bytes. Next Image generates responsive versions on demand. Browser transfer measurements are in the [visual review](../artifacts/4.1.4/RESULTS.md).
+
+## Release inventory
+
+[Machine-readable file inventory](../artifacts/4.2.0/assets.json) covers all 37 public assets and their dimensions, formats and byte sizes. No artwork was replaced in 4.2.0. The hero and ecosystem sizes now reflect the contained artwork on mobile. The three venture thumbnails have lower request priority. The retired Digital preview stays available for historical comparison. The source masters remain intact.
 
 ## Audit and provenance
 

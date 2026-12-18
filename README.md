@@ -1,43 +1,40 @@
-# Neto LLC — The Universe
+# Neto LLC · The Universe
 
-A full Next.js corporate portfolio implementing **Concept A** from the 12-page `Universe_Codex_Master_Brief.pdf`. The workspace was empty at inspection. No existing application or functionality was replaced.
+A Next.js App Router site for Neto LLC, its businesses and the Neto Group App. See the [4.2.0 report](artifacts/4.2.0/RESULTS.md), [visual comparison](artifacts/4.2.0/index.html) and [production checklist](docs/RELEASE.md).
 
 ## Run locally
 
-Requires Node.js 22+ (tested on Node 24) and npm.
+Use Node.js 22.19 or later in the Node 22 line. The verified environment uses 22.23.5 and npm 10.9.9. Use the committed npm lockfile. Install dependencies with `npm ci` on a fresh checkout.
 
 ```sh
+source ~/.nvm/nvm.sh && nvm use 22
+node --version
 npm ci
-cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. To test production mode locally, set `SITE_URL=http://localhost:3000`, run `npm run build`, then `npm start`.
+Open [the local site](http://localhost:3000). For a local production preview stop the development server first, run `npm run build`, then `SITE_URL=http://localhost:3000 npm start`. The application can be reviewed without email or Redis settings. Use an isolated environment with no production credentials for tests.
 
-## Implemented
+## Architecture
 
-- Complete home narrative: hero, purpose, interactive ecosystem, product journey, six capabilities, project portfolio, vision horizon, contact and footer.
-- `/about`, `/ecosystem`, `/products`, `/work`, `/work/[slug]`, `/contact`, custom error and 404 pages. Main navigation follows the connected home journey.
-- Space Grotesk / Inter / IBM Plex Mono, locally served through Next Font; brief color tokens, responsive layouts, original orbital identity.
-- Shader-based Three.js / React Three Fiber planets, three elliptical orbits, batched stars, pointer parallax, hover, selection and camera movement. Desktop scenes load on proximity; render loops pause offscreen and in background tabs. No remote models or texture dependencies.
-- Locally served WebP studio artwork and static renders of the interactive cameras. Mobile, reduced-motion and unavailable WebGL use the static universe. Force it manually with `?visual=static`.
-- GSAP/ScrollTrigger reveals and converging streams, loaded after scrolling; Motion venture and product transitions; a short, skippable, once-per-tab intro. Scrolling remains native.
-- Sticky desktop product stage changes official product imagery as features enter view. Mobile uses stacked product stories and authentic phone artwork.
-- Keyboard tabs (arrows, Home, End), fullscreen mobile menu, focus trap, Escape, scroll locking, skip link, accessible form messages and reduced-motion support.
-- Contact route: shared Zod validation, request origin/type/size checks, honeypot, minimum submission time, Redis rate limits, verified Resend delivery response, timeout/error handling, no frontend credentials or fake success.
-- Next metadata, canonical URLs, generated social preview/favicon, Organization schema without invented legal identity, sitemap and robots.
+- Server pages in `src/app` share the root layout, navigation, footer and corporate metadata. The sitemap includes the homepage, About, Ecosystem, Products, Work, approved work profiles, Contact, Privacy and Legal.
+- `src/components/universe` contains two proximity-loaded React Three Fiber scenes, optical maps, shaders and a camera controller. They reuse cached textures. Offscreen or hidden scenes use demand rendering. Small screens, reduced motion and WebGL failures use local posters. Use `?visual=static` for visual comparisons.
+- `src/components/animation` coordinates desktop GSAP ScrollTrigger lighting with native scrolling. Motion hooks handle reduced motion and gallery visibility. The CSS layout and HTML content survive without animation.
+- `useJourneyScroll` maps native scroll to the overview and three ventures when the sticky stage fits. `AppShowcase` uses one scheduled animation frame to resolve the active desktop chapter after fast scrolls. Small screens have swipe and button navigation.
+- Inter, Space Grotesk and IBM Plex Mono are served locally through Next Font. The production build requires access to the font source when uncached. Images use Next Image and the project WebP masters.
+- The contact route combines shared Zod validation, exact origin and media checks, a 20,000-byte body cap, a honeypot, timing checks, quota enforcement and server-only delivery. Only confirmed provider acceptance returns success.
 
 ## Contact delivery configuration
 
-All environment settings are **server-only**. See `.env.example`.
+All settings below belong on the server. See `.env.example` for names. Keep secrets outside version control.
 
 1. Verify a domain with Resend; configure `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_TO_EMAIL`.
 2. Provision Upstash Redis and configure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`.
 3. Set `SITE_URL` to the exact production origin, without a trailing slash. Set a random `RATE_LIMIT_SALT`.
-4. Deploy behind a trusted proxy that overwrites forwarded IP headers. On Vercel, the handler prefers `x-vercel-forwarded-for`. For other hosts, verify/adjust trusted IP extraction in `src/app/api/contact/route.ts`; never expose the Node origin directly to arbitrary clients.
-5. Send a real controlled inquiry and confirm receipt, reply-to behavior and spam placement. Recheck the sixth submission receives HTTP 429. This last live-delivery check requires your credentials and was not possible in this workspace.
+4. Deploy behind a trusted proxy that overwrites forwarded IP headers. The handler reads the first `X-Forwarded-For` value from the trusted proxy. The Nginx examples overwrite it. Keep the Node origin private.
+5. With authorization, send a controlled inquiry and confirm receipt, reply-to behavior and spam placement. Recheck the sixth submission receives HTTP 429. This last live-delivery check requires your credentials and was not possible in this workspace.
 
-The production handler fails closed with HTTP 503 if durable rate limiting or email delivery is not configured. Development uses an in-memory rate limiter for local checks only. Redis keys hash IP addresses; contact payloads are not logged or stored by this application. Resend receives the submitted form as a plain-text email. Legal review must cover this processing before launch.
+Missing durable rate limiting, a missing salt or an unavailable quota decision causes HTTP 503. Delivery credentials are also required. Development uses an in-memory rate limiter for local checks only. Redis keys hash IP addresses; contact payloads are not logged or stored by this application. Resend receives the submitted form as a plain-text email. Legal review must cover this processing before launch.
 
 ## Content and assets
 
@@ -59,27 +56,20 @@ The portfolio currently presents the Neto Group App and the two business website
 
 ```sh
 npm run lint
-npm run typecheck
 npm run build
-npx playwright install chromium
+npm run typecheck
+npm audit
+npm audit --omit=dev
+npx playwright install chromium webkit firefox
 npm test
-npm run format:check
 ```
 
-Playwright uses a local production server; run `build` first. Tests include schema/handler behavior with a mocked transport, real HTTP error paths, product transitions, keyboard/menu/planet interaction, 320–2560px overflow checks, WebGL failure, reduced motion, console errors, routes/SEO and axe accessibility scans. Mocked email tests do not establish real provider delivery.
+Port 3000 must be free. Playwright starts a fresh local production server and refuses to reuse an existing listener. Chromium runs the full suite, including CDP touch simulation and mocked contact tests. To check specific flows in other engines, run `npx playwright test tests/portfolio.spec.ts --browser=all`. For cross-browser evidence from the release review, see [verification](docs/VERIFICATION.md).
 
-For Lighthouse, install Chrome (or use Playwright's Chromium binary), set `CHROME_PATH` if necessary, start the production server, then run `npx lhci collect`. The checked-in `lighthouserc.json` configures a mobile lab run. Run it separately from browser tests to avoid CPU contention. Final mobile scores were **95 / 100 / 100 / 100** (performance / accessibility / best practices / SEO), with 3.0s LCP and zero CLS; the 2.5s LCP target remains a production optimization item. Reports are generated locally in `.lighthouseci` and `test-results`; do not treat lab scores as field guarantees.
+For lab testing start the local production preview separately. Run `npx lhci collect` for the checked-in mobile configuration. For desktop and mobile comparisons use the commands in [verification](docs/VERIFICATION.md). Keep CPU-intensive work separate from Lighthouse.
 
 ## Deployment
 
-Deploy as a Next.js **Node application**, not a static export, because contact delivery needs `/api/contact`. A managed Next-compatible host or a Node 22+ container can run `npm ci && npm run build`, followed by `npm start` (set `PORT` as needed).
+The GitHub Actions workflow in `.github/workflows/deploy.yml` checks npm installation, lint, the build and types on Node 22. It deploys master in place through SSH and reloads `netollc-web` using PM2. The process listens on loopback port 3745 by default. The workflow does not run Playwright, automatically check HTTP health or roll back. Review the [deployment guide](docs/DEPLOYMENT.md) and [release checklist](docs/RELEASE.md) before publishing.
 
-Configure environment variables in the hosting provider, add `netollc.com`, set DNS and TLS, verify `www` redirect behavior, and confirm the exact canonical hostname. Use a separate staging origin and prevent staging indexing at the host. Production CDN compression, cache policy, region and real user traffic affect Core Web Vitals; remeasure on the deployed domain.
-
-Security headers are in `next.config.ts`. The baseline CSP permits inline Next scripts/styles and JavaScript evaluation required by the current WebGL dependency path. A stricter nonce-based policy requires dynamic-rendering tradeoffs; test it with the scene before changing deployment headers. The application has no trackers or cookie banner because no analytics or advertising tools are configured.
-
-The site is built and reviewable locally. **It has not been published or connected to live email/CRM infrastructure.**
-
-## SSH / PM2 CI/CD
-
-The GitHub Actions workflow in `.github/workflows/deploy.yml` validates and tests changes, then deploys master to `~/netollc.com` over SSH. See [deployment setup](docs/DEPLOYMENT.md) for GitHub secrets, server-only environment variables, PM2, Nginx, health checks and rollback. The PM2 app is `netollc-web`, listening on `127.0.0.1:3745` by default.
+Production headers in `next.config.ts` deny framing, object embeds and script evaluation. Inline scripts and styles support the current static Next output. Evaluate a nonce or hash policy separately with the static rendering and cache strategy. The app includes no third-party tracking.

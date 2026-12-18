@@ -36,34 +36,46 @@ export function Universe({
     const desktop = window.matchMedia(
       "(min-width: 701px) and (prefers-reduced-motion: no-preference)",
     );
-    const observer = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
+    let approaching = false;
+    function schedule() {
+      clearTimeout(timer);
+      if (!approaching || document.hidden) return;
+      if (!desktop.matches || forceStatic) {
         observer.disconnect();
-        if (!desktop.matches || forceStatic) {
+        approaching = false;
+        if (ecosystem) setNearby(true);
+        return;
+      }
+      timer = setTimeout(
+        () => {
+          approaching = false;
+          observer.disconnect();
+          try {
+            const canvas = document.createElement("canvas");
+            const context = canvas.getContext("webgl2");
+            if (context) {
+              context.getExtension("WEBGL_lose_context")?.loseContext();
+              setEnabled(true);
+              return;
+            }
+          } catch {
+            // A restricted GPU still has a complete HTML presentation.
+          }
           if (ecosystem) setNearby(true);
-          return;
-        }
-        timer = setTimeout(
-          () => {
-            try {
-              const canvas = document.createElement("canvas");
-              const context = canvas.getContext("webgl2");
-              if (context) {
-                context.getExtension("WEBGL_lose_context")?.loseContext();
-                setEnabled(true);
-                return;
-              }
-            } catch {}
-            if (ecosystem) setNearby(true);
-          },
-          ecosystem ? 50 : 900,
-        );
+        },
+        ecosystem ? 50 : 900,
+      );
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        approaching = entry.isIntersecting;
+        schedule();
       },
       { rootMargin: "200px" },
     );
     const update = () => {
       clearTimeout(timer);
+      approaching = false;
       observer.disconnect();
       if (!desktop.matches || forceStatic) {
         setEnabled(false);
@@ -73,11 +85,17 @@ export function Universe({
         observer.observe(root.current);
       }
     };
+    const onVisibility = () => {
+      if (approaching) schedule();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
     update();
     desktop.addEventListener("change", update);
     return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
       desktop.removeEventListener("change", update);
       clearTimeout(timer);
+      approaching = false;
       observer.disconnect();
     };
   }, [ecosystem]);
@@ -103,7 +121,8 @@ export function Universe({
               className={image === poster ? "universe-fallback" : undefined}
               src={image}
               alt=""
-              sizes="(max-width: 740px) 90vw, (max-width: 1100px) 46vw, (max-width: 1550px) 50vw, 810px"
+              fetchPriority={nearby ? "auto" : "low"}
+              sizes="(max-width: 740px) min(83vw, 446px), (max-width: 1100px) 46vw, (max-width: 1550px) 50vw, 810px"
             />
           ))}
         </div>
@@ -112,7 +131,7 @@ export function Universe({
           className="universe-fallback"
           src={hero}
           alt={alt}
-          sizes="(max-width: 800px) 100vw, min(57vw, 880px)"
+          sizes="(max-width: 600px) 85vw, (max-width: 800px) 500px, min(57vw, 880px)"
           loading="eager"
           fetchPriority="high"
         />
